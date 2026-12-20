@@ -57,7 +57,6 @@ import {
   // Orion: layer badges and publication links.
   faNewspaper,
   faSatelliteDish,
-  faMountain,
   faCamera,
   // Layer panel controls.
   faEye,
@@ -86,7 +85,7 @@ if (boolParam("kioskStats")) {
     faImage, faMagnifyingGlass,
     faRoute, faPanorama, faVectorSquare, faBuildingColumns, faSatellite, faArrowUpRightFromSquare,
     faShareNodes, faTriangleExclamation,
-    faNewspaper, faSatelliteDish, faMountain, faCamera,
+    faNewspaper, faSatelliteDish, faCamera,
     faEye, faEyeSlash, faBullseye,
   );
 
@@ -100,8 +99,8 @@ if (boolParam("kioskStats")) {
     // Visitors can still switch surveys from the menu.
     bgName: "Deep Star Maps 2020",
     introTitle: "Explore the Orion Nebula",
-    // The 2023 app opened on this layer (FolderView items[4]).
-    startImage: "JWST - NIRCam Short-wavelength",
+    // Opens on Roman's wide, sharp near-infrared mosaic (December 2026).
+    startImage: "Roman - Infrared",
     kioskMode: boolParam("kiosk"),
     kioskHomeUrl: PUBLIC_URL,
   })

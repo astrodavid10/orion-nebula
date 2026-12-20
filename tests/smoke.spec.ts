@@ -44,21 +44,23 @@ const engineOpacities = (page: Page) => page.evaluate(() => {
 const shownNames = async (page: Page) =>
   Object.entries(await engineOpacities(page)).filter(([, v]) => v > 0).map(([k]) => k).sort();
 
-const OPENING_SET = ["JWST - NIRCam Short-wavelength", "Matt Harbison - HA-LRGB", "VISTA - Infrared"];
+const OPENING_SET = ["Matt Harbison - HA-LRGB", "Roman - Infrared"];
 
-test("boots with all eleven layers on the sky, stacked widest first, opening set shown", async ({ page }) => {
+test("boots with every layer on the sky, stacked widest first, opening set shown", async ({ page }) => {
   const errors = collectErrors(page);
   await page.goto("./?debug=1");
   await waitForApp(page);
   await expect(page.getByRole("dialog", { name: /Orion Nebula/ })).toBeVisible();
+  // Cupola Creative Labs branding in the intro and the corner logos.
+  await expect(page.locator(".intro-modal").getByRole("img", { name: "Cupola Creative Labs" })).toBeVisible();
+  await expect(page.locator(".bottom-logos").getByRole("img", { name: "Cupola Creative Labs" })).toHaveCount(1);
   await expect(page.locator(".layer-row")).toHaveCount(places.length);
   await page.getByRole("button", { name: "Start exploring" }).click();
-  await expect(page.locator(".description-panel .desc-title")).toHaveText("JWST - NIRCam Short-wavelength");
+  await expect(page.locator(".description-panel .desc-title")).toHaveText("Roman - Infrared");
   await page.waitForTimeout(7000);
-  // Widest at the bottom, by footprint. This is the 2023 order (reverse WTML)
-  // except that Spitzer (2.7°) now sits above the wider HAWK-I (3.8°).
+  // The catalog lists the stack top first; the engine draws bottom first.
   const names = await page.evaluate(() => (window as unknown as { orionApp: OrionApp }).orionApp.engineStackNames());
-  expect(names).toEqual(places.slice().sort((a, b) => b.zoom - a.zoom).map((p) => p.place));
+  expect(names).toEqual(places.slice().reverse().map((p) => p.place));
   // The panel lists the top of the stack first.
   await expect(page.locator(".layer-name").first()).toHaveText("JWST - MIRI");
   expect(await shownNames(page)).toEqual(OPENING_SET);
@@ -66,7 +68,7 @@ test("boots with all eleven layers on the sky, stacked widest first, opening set
   const enabled = await page.evaluate(() => Object.entries((window as unknown as { orionApp: OrionApp }).orionApp.layerByKey)
     .filter(([, l]) => (l as OrionApp).get_enabled()).map(([k]) => k.split("::")[0]).sort());
   expect(enabled).toEqual(OPENING_SET);
-  await expect(page.locator(".panel-count")).toHaveText(`3/${places.length}`);
+  await expect(page.locator(".panel-count")).toHaveText(`2/${places.length}`);
   // The all-sky base under the stack.
   expect(await page.evaluate(() => (window as unknown as { orionApp: OrionApp }).orionApp.curBackgroundImagesetName))
     .toBe("Deep Star Maps 2020");
@@ -96,7 +98,7 @@ test("each layer's slider, eye, Solo and the All/None/Reset actions set engine o
   expect(errors).toEqual([]);
 });
 
-test("every fixture Place is selectable, including VISTA (O3), and selecting shows a hidden layer", async ({ page }) => {
+test("every fixture Place is selectable, and selecting shows a hidden layer", async ({ page }) => {
   const errors = collectErrors(page);
   await start(page, "./?debug=1");
   for (const p of places) {
@@ -135,7 +137,7 @@ test("clicking a JuMBO opens its card with masses and separation (O12)", async (
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const a = (window as any).orionApp;
     // JuMBO 24, published as two ~11.5 Jupiter-mass objects 28 au apart.
-    await a.gotoRADecZoom({ raRad: 83.8310221 * Math.PI / 180, decRad: -5.3942997 * Math.PI / 180, zoomDeg: 0.3, instant: true });
+    await a.gotoRADecZoom({ raRad: 83.831262 * Math.PI / 180, decRad: -5.394369 * Math.PI / 180, zoomDeg: 0.3, instant: true });
   });
   await page.waitForTimeout(4000);
   const center = await page.evaluate(() => {
@@ -156,14 +158,14 @@ test("?image= deep link opens on that image", async ({ page }) => {
 
 test("?layers= opens on that blend and is kept in sync with the sliders", async ({ page }) => {
   const errors = collectErrors(page);
-  await start(page, `./?debug=1&image=${encodeURIComponent("Hubble - Optical")}&layers=hubble-optical:40,vista-infrared`);
+  await start(page, `./?debug=1&image=${encodeURIComponent("Hubble - Optical")}&layers=hubble-optical:40,roman-infrared`);
   await expect(page.locator(".description-panel .desc-title")).toHaveText("Hubble - Optical");
   await page.waitForTimeout(5000);
-  expect(await shownNames(page)).toEqual(["Hubble - Optical", "VISTA - Infrared"]);
+  expect(await shownNames(page)).toEqual(["Hubble - Optical", "Roman - Infrared"]);
   expect((await engineOpacities(page))["Hubble - Optical"]).toBe(0.4);
   await page.locator(".layer-row", { hasText: "JWST - MIRI" }).getByRole("slider").fill("25");
   await expect.poll(() => new URL(page.url()).searchParams.get("layers"))
-    .toBe("jwst-miri:25,hubble-optical:40,vista-infrared");
+    .toBe("jwst-miri:25,hubble-optical:40,roman-infrared");
   // Back to the opening set: the parameter goes away.
   await page.getByRole("button", { name: "Reset", exact: true }).click();
   await expect.poll(() => new URL(page.url()).searchParams.get("layers")).toBe(null);
@@ -174,11 +176,11 @@ test("guided tour steps through stops, each a scene of layers", async ({ page })
   await page.goto("./?debug=1");
   await waitForApp(page);
   await page.getByRole("button", { name: /Take the guided tour/ }).click();
-  await expect(page.locator(".tour-label")).toContainText("1 of 9");
+  await expect(page.locator(".tour-label")).toContainText("1 of 7");
   await expect.poll(() => shownNames(page), { timeout: 15_000 }).toEqual(["Matt Harbison - HA-LRGB"]);
   await page.getByRole("button", { name: /^Next/ }).click();
-  await expect(page.locator(".tour-label")).toContainText("2 of 9");
-  await expect.poll(() => shownNames(page), { timeout: 15_000 }).toEqual(["ESO/VST - Optical", "Matt Harbison - HA-LRGB"]);
+  await expect(page.locator(".tour-label")).toContainText("2 of 7");
+  await expect.poll(() => shownNames(page), { timeout: 15_000 }).toEqual(["Matt Harbison - HA-LRGB", "Roman - Infrared"]);
 });
 
 test("kiosk mode reaches the attract loop after idling", async ({ page }) => {

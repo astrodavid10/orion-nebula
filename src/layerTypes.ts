@@ -21,8 +21,7 @@ export type LayerType =
   | "webbMiri"
   | "hubble"
   | "spitzer"
-  | "groundInfrared"
-  | "groundOptical"
+  | "roman"
   | "amateur";
 
 export interface LayerTypeMeta {
@@ -38,8 +37,7 @@ export const TYPE_META: Record<LayerType, LayerTypeMeta> = {
   webbMiri:       { label: "Webb MIRI (mid-infrared)",      color: "#ff7f50", icon: "satellite" },
   hubble:         { label: "Hubble (visible light)",        color: "#6db3ff", icon: "satellite-dish" },
   spitzer:        { label: "Spitzer (infrared + visible)",  color: "#c77dff", icon: "satellite-dish" },
-  groundInfrared: { label: "Ground telescope (infrared)",   color: "#ff6b6b", icon: "mountain" },
-  groundOptical:  { label: "Ground telescope (visible)",    color: "#7cfc9b", icon: "mountain" },
+  roman:          { label: "Roman (near-infrared)",         color: "#5ad1c9", icon: "satellite" },
   amateur:        { label: "Amateur astrophotography",      color: "#ffe066", icon: "camera" },
 };
 
@@ -49,15 +47,11 @@ function add(name: string, t: LayerType): void {
 }
 
 add("JWST - MIRI", "webbMiri");
-add("JWST - NIRCam", "webbNirCam");
 add("JWST - NIRCam Long-wavelength", "webbNirCam");
 add("JWST - NIRCam Short-wavelength", "webbNirCam");
 add("Hubble - Optical", "hubble");
 add("Spitzer - Visible and Infrared Composite", "spitzer");
-add("HAWK-I - Infrared", "groundInfrared");
-add("VISTA - Infrared", "groundInfrared");
-add("ESO/VST - Optical", "groundOptical");
-add("Don McCrady - RGB/H-alpha", "amateur");
+add("Roman - Infrared", "roman");
 add("Matt Harbison - HA-LRGB", "amateur");
 
 export function typeForName(name: string): LayerType | null {

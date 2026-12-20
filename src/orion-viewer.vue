@@ -70,8 +70,9 @@
           >
             <font-awesome-icon icon="panorama" /> Choose sky survey
           </button></li>
-          <li><button type="button" class="hamb-menu-item" @click="openLink('https://www.rocketcenter.com/INTUITIVEPlanetarium/InteractiveAstronomy', 'INTUITIVE Planetarium')">
-            <font-awesome-icon icon="building-columns" /> <span class="hamb-menu-label"><em>INTUITIVE</em><sup>®</sup>&nbsp;Planetarium</span>
+          <li><button type="button" class="hamb-menu-item" @click="openLink('https://cupolacreativelabs.io/', 'Cupola Creative Labs')">
+            <img alt="" class="hamb-menu-logo" src="./assets/cupola-favicon.svg" width="16" height="16" />
+            <span class="hamb-menu-label">Cupola Creative Labs</span>
           </button></li>
           <li><button type="button" class="hamb-menu-item" @click="openLink('https://worldwidetelescope.org/home/', 'WorldWide Telescope')">
             <img alt="WWT" class="hamb-menu-logo" src="./assets/logo_wwt.png" width="16" height="16" />
@@ -150,8 +151,8 @@
             </button>
 
             <div class="intro-modal-logos">
-              <a href="https://www.rocketcenter.com/INTUITIVEPlanetarium" target="_blank" rel="noopener noreferrer">
-                <img alt="INTUITIVE Planetarium at the U.S. Space &amp; Rocket Center" src="./assets/ip-ussrc.png" class="intro-logo-ip" />
+              <a href="https://cupolacreativelabs.io/" target="_blank" rel="noopener noreferrer" class="intro-logo-maker">
+                <img alt="Cupola Creative Labs" src="./assets/cupola-horizontal-color-on-dark.svg" class="intro-logo-cupola" />
               </a>
               <div class="intro-logo-row">
                 <a href="https://www.cosmicds.cfa.harvard.edu/" target="_blank" rel="noopener noreferrer" class="intro-logo-attr">
@@ -173,10 +174,12 @@
               <p>
                 The Orion Nebula is one of the most photographed and most studied objects in the night sky:
                 a nursery about 1,350 light-years away where stars and planetary systems are forming from
-                collapsing clouds of gas and dust. Compare it through {{ places.length }} telescopes, from a
-                backyard camera to the
+                collapsing clouds of gas and dust. Compare it through {{ places.length }} views, from a
+                backyard camera to NASA's new
+                <a href="https://science.nasa.gov/mission/roman-space-telescope/" target="_blank" rel="noopener noreferrer" class="links">Nancy Grace Roman Space Telescope</a>,
+                whose first image maps the whole nebula in sharp near-infrared detail, and the
                 <a href="https://webbtelescope.org/" target="_blank" rel="noopener noreferrer" class="links">James Webb Space Telescope</a>,
-                in their true place on the sky.
+                all in their true place on the sky.
               </p>
 
               <h2 class="intro-section-title">How to Use</h2>
@@ -317,7 +320,7 @@
             </div>
             <div ref="descBody" class="desc-body">
             <p class="desc-distance" v-if="imageSubtitle">{{ imageSubtitle }}</p>
-            <p class="desc-text">{{ currentMeta.description || 'No description available for this image.' }}</p>
+            <p v-for="(para, i) in descParagraphs" :key="i" class="desc-text">{{ para }}</p>
             <p class="desc-credits" v-if="currentMeta.credits || safeCreditsUrl">
               <em>Credits: {{ currentMeta.credits }}</em>
               <a
@@ -360,6 +363,9 @@
       <!-- Bottom-left credits/logos (left side stays clear of the right-hand
            gallery, which can run down the screen and overlap a bottom-right logo). -->
       <div class="bottom-logos">
+        <a class="cupola-mark" href="https://cupolacreativelabs.io/" target="_blank" rel="noopener noreferrer">
+          <img alt="Cupola Creative Labs" src="./assets/cupola-compact-color-on-dark.svg" />
+        </a>
         <a href="https://www.cosmicds.cfa.harvard.edu/" target="_blank" rel="noopener noreferrer">
           <img alt="CosmicDS" src="./assets/logo_cosmicds.png" />
         </a>
@@ -481,18 +487,13 @@ function shuffled<T>(arr: T[]): T[] {
 }
 
 // Opening state of the layer stack: the images shown at full opacity, the
-// rest at 0 (the 2023 app opened with all eleven at full opacity). WTML Place
-// names, matched via normalizeName. The panel's Reset returns to this set.
-// Wide context, infrared nebula, and the start image (the JuMBO survey) with
-// nothing stacked over it, so the image the app opens on is the one you see.
-const DEFAULT_SHOWN = [
-  "Matt Harbison - HA-LRGB",
-  "VISTA - Infrared",
-  "JWST - NIRCam Short-wavelength",
-];
-
+// rest at 0. WTML Place names, matched via normalizeName. The panel's Reset
+// returns to this set. Wide backyard context under Roman's mosaic, which the
+// app opens on, so the image you land on is the one you see.
 const HARBISON = "Matt Harbison - HA-LRGB";
-const VISTA = "VISTA - Infrared";
+const ROMAN = "Roman - Infrared";
+
+const DEFAULT_SHOWN = [HARBISON, ROMAN];
 
 // Guided tour: from a backyard telescope's wide view down to Webb's close-up
 // of the Orion Bar. Each stop is a scene: it flies to `name` and fades the
@@ -500,22 +501,18 @@ const VISTA = "VISTA - Infrared";
 const TOUR_STOPS: { name: string; show: string[]; caption: string }[] = [
   { name: HARBISON, show: [HARBISON],
     caption: "Orion's Sword through a backyard telescope. The Orion Nebula is the bright cloud at its heart, a star nursery about 1,350 light-years away." },
-  { name: "ESO/VST - Optical", show: [HARBISON, "ESO/VST - Optical"],
-    caption: "In visible light, glowing hydrogen and dust surround the young cluster at the nebula's centre." },
-  { name: VISTA, show: [HARBISON, VISTA],
-    caption: "Infrared light passes through dust, so ESO's VISTA telescope sees thousands of young stars that visible light hides." },
-  { name: "HAWK-I - Infrared", show: [HARBISON, VISTA, "HAWK-I - Infrared"],
-    caption: "A deep infrared look from the Very Large Telescope, used to count faint brown dwarfs and planet-mass objects in the cluster." },
-  { name: "Hubble - Optical", show: [HARBISON, VISTA, "Hubble - Optical"],
-    caption: "Hubble's view of the Orion Bar: a wall of gas being worn away by ultraviolet light from the hot Trapezium stars." },
-  { name: "JWST - NIRCam Long-wavelength", show: [HARBISON, VISTA, "JWST - NIRCam Long-wavelength"],
+  { name: ROMAN, show: [HARBISON, ROMAN],
+    caption: "NASA's Nancy Grace Roman Space Telescope maps the nebula in near-infrared light, sharp enough to zoom in on single young stars. Its infrared view sees through dust that hides stars from visible light." },
+  { name: "Spitzer - Visible and Infrared Composite", show: [HARBISON, ROMAN, "Spitzer - Visible and Infrared Composite"],
+    caption: "Spitzer's longer infrared wavelengths show the warm dust that wraps the nebula, glowing where young stars heat it." },
+  { name: "Hubble - Optical", show: [HARBISON, ROMAN, "Hubble - Optical"],
+    caption: "Hubble's visible-light mosaic of the nebula's core, built from 520 images: glowing gas carved by the hot Trapezium stars at its centre." },
+  { name: "JWST - NIRCam Long-wavelength", show: [HARBISON, ROMAN, "JWST - NIRCam Long-wavelength"],
     caption: "Webb's longer near-infrared wavelengths trace warm dust and molecules across the inner nebula." },
-  { name: "JWST - NIRCam Short-wavelength", show: [HARBISON, VISTA, "JWST - NIRCam Short-wavelength"],
+  { name: "JWST - NIRCam Short-wavelength", show: [HARBISON, ROMAN, "JWST - NIRCam Short-wavelength"],
     caption: "Webb's sharpest near-infrared view. Turn on the JuMBO markers to find pairs of planet-mass objects floating free in the cluster." },
-  { name: "JWST - NIRCam", show: [HARBISON, VISTA, "Hubble - Optical", "JWST - NIRCam"],
-    caption: "Close in on the Orion Bar, where the Trapezium's radiation eats into the molecular cloud. Hubble's visible-light view frames Webb's." },
-  { name: "JWST - MIRI", show: [HARBISON, VISTA, "JWST - NIRCam", "JWST - MIRI"],
-    caption: "Webb's mid-infrared MIRI camera sees glowing carbon-rich molecules along the edge of the Orion Bar." },
+  { name: "JWST - MIRI", show: [HARBISON, ROMAN, "JWST - NIRCam Short-wavelength", "JWST - MIRI"],
+    caption: "Webb's mid-infrared MIRI camera sees glowing carbon-rich molecules along the Orion Bar, a wall of gas worn away by the Trapezium's ultraviolet light." },
 ];
 
 // One in-flight opacity animation across any number of layers. Times are ms
@@ -825,6 +822,13 @@ export default defineComponent({
     currentMeta(): ImageMeta {
       return this.metaByName[this.selectedKey] ?? { description: "", credits: "", creditsUrl: "", imagesetName: "" };
     },
+    // Blank-line-separated paragraphs (the Roman text has several); older
+    // descriptions are one block with hard-wrapped lines.
+    descParagraphs(): string[] {
+      const d = this.currentMeta.description;
+      if (!d) { return ["No description available for this image."]; }
+      return d.split(/\n\s*\n/).map((p) => p.replace(/\s+/g, " ").trim()).filter(Boolean);
+    },
     // The imageset's own title, shown under the gallery label when it adds
     // something (e.g. "Long-wavelength NIRCam Orion Nebula").
     imageSubtitle(): string {
@@ -1036,7 +1040,22 @@ export default defineComponent({
           (window as any).orionApp = this;
         }
 
-        withTimeout(this.loadImageCollection({ url: this.bgWtml, loadChildFolders: true }), "Loading sky surveys")
+        // The shared survey list points the unWISE sky at CDS's old
+        // http://alasky.u-strasbg.fr host. The engine's own http->https
+        // rewrite doesn't know that host, so on an https page its HiPS
+        // properties request is blocked as mixed content. Point it at CDS's
+        // https host before the engine sees the XML (same fix as JWST).
+        withTimeout(fetchText(this.bgWtml), "Loading sky surveys")
+          .then(async (bgText) => {
+            const fixed = bgText
+              .replace(/http:\/\/alasky\.u-strasbg\.fr\//g, "https://alasky.cds.unistra.fr/");
+            const bgBlob = URL.createObjectURL(new Blob([fixed], { type: "text/xml" }));
+            try {
+              await withTimeout(this.loadImageCollection({ url: bgBlob, loadChildFolders: true }), "Loading sky surveys");
+            } finally {
+              URL.revokeObjectURL(bgBlob);
+            }
+          })
           .then(() => { this.curBackgroundImagesetName = this.bgName; })
           .catch((err) => { console.warn("[orion] sky surveys failed to load; keeping the default background", err); })
           .finally(() => { this.bgSurveyLoaded = true; });
@@ -1210,17 +1229,14 @@ export default defineComponent({
     },
 
     // ── Layer stack ────────────────────────────────────────────────────────
-    // Add every Place as an ImageSetLayer, widest first, so each later (smaller,
-    // sharper) image draws on top: the 2023 nesting, but ordered by footprint
-    // rather than by WTML order. Layers are added one at a time so the engine's
+    // Add every Place as an ImageSetLayer, bottom of the stack first. The
+    // catalog lists the stack top first (the sharpest, smallest images first,
+    // the wide backyard view last), so each Place's ZoomLevel is free to set
+    // its fly-to framing. Layers are added one at a time so the engine's
     // draw order is the stack order. A layer that fails to add is left out
     // with a console note rather than failing the boot (O4).
     async buildStack(): Promise<void> {
-      const order = this.places
-        .map((place, i) => ({ place, i }))
-        // Ties: the later WTML entry goes lower, as in the 2023 app.
-        .sort((a, b) => (b.place.get_zoomLevel() - a.place.get_zoomLevel()) || (b.i - a.i))
-        .map((x) => x.place);
+      const order = this.places.slice().reverse();
       const initial = this.layersFromUrl ? this.urlTargets(order) : this.defaultTargets(order);
       const stack: Place[] = [];
       for (const place of order) {
@@ -1923,7 +1939,7 @@ export default defineComponent({
 
   /* Leading glyph (font-awesome icon or WWT logo): fixed-width gutter so the
      labels line up. Scoped to the leading element so it never squishes the
-     label text (e.g. the italic "INTUITIVE"). */
+     label text. */
   > i,
   > .hamb-menu-logo {
     flex: 0 0 1.2rem;
@@ -2020,7 +2036,7 @@ export default defineComponent({
   cursor: pointer;
 }
 
-/* Splash logos: a bigger Rocket Center logo, then two attribution rows pairing
+/* Splash logos: the Cupola Creative Labs logo, then two attribution rows pairing
    each logo with its caption ("…CosmicDS toolkit" / "Powered by WWT") — matches
    the exo-sonification splash, and sidesteps having to size-match a bare sphere
    against the CosmicDS wordmark. */
@@ -2032,12 +2048,18 @@ export default defineComponent({
   margin-bottom: 0.9rem;
 }
 
-.intro-logo-ip {
+/* Cupola horizontal logo (brand guide: color-on-dark, at least 200px wide,
+   clear space of about 20% of its height on every side). */
+.intro-logo-maker {
+  display: block;
+  padding: 16px;
+}
+
+.intro-logo-cupola {
+  display: block;
   height: 80px;
-  max-width: 85%;
   width: auto;
-  object-fit: contain;
-  margin-bottom: 0.25rem;
+  max-width: 100%;
 }
 
 .intro-logo-row {
@@ -2458,6 +2480,22 @@ export default defineComponent({
 }
 
 /* Bottom-left logos */
+/* The Cupola emblem is thin line art, so it sits on a dark disc to stay
+   legible over bright imagery (the CosmicDS and WWT marks carry their own fill). */
+.bottom-logos .cupola-mark {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(5, 7, 15, 0.82);
+  box-shadow: 0 0 0 1px rgba(143, 219, 255, 0.28);
+
+  img {
+    height: 20px;
+  }
+}
+
 .bottom-logos {
   position: absolute;
   bottom: 0.6rem;

@@ -1,946 +1,946 @@
 [
  {
   "name": "4596-400",
-  "ra": 83.74794769066474,
-  "dec": -5.400070178067461,
+  "ra": 83.7481666666667,
+  "dec": -5.40008333333333,
   "dark": false
  },
  {
   "name": "005-514",
-  "ra": 83.75173935733135,
-  "dec": -5.42062573362302,
+  "ra": 83.7519583333333,
+  "dec": -5.42063888888889,
   "dark": false
  },
  {
   "name": "044-527",
-  "ra": 83.76823935733134,
-  "dec": -5.42426462251191,
+  "ra": 83.7684583333333,
+  "dec": -5.42427777777778,
   "dark": false
  },
  {
   "name": "d053-717",
-  "ra": 83.77232269066474,
-  "dec": -5.45476462251191,
+  "ra": 83.7725416666667,
+  "dec": -5.45477777777778,
   "dark": true
  },
  {
   "name": "064-705",
-  "ra": 83.77653102399805,
-  "dec": -5.451292400289691,
+  "ra": 83.77675,
+  "dec": -5.45130555555556,
   "dark": false
  },
  {
   "name": "066-652",
-  "ra": 83.77728102399804,
-  "dec": -5.447764622511911,
+  "ra": 83.7775,
+  "dec": -5.44777777777778,
   "dark": false
  },
  {
   "name": "069-600",
-  "ra": 83.77857269066475,
-  "dec": -5.43351462251191,
+  "ra": 83.7787916666667,
+  "dec": -5.43352777777778,
   "dark": false
  },
  {
   "name": "d072-135",
-  "ra": 83.77978102399804,
-  "dec": -5.3595424002896905,
+  "ra": 83.78,
+  "dec": -5.35955555555556,
   "dark": true
  },
  {
   "name": "073-227",
-  "ra": 83.78007269066474,
-  "dec": -5.3740424002896905,
+  "ra": 83.7802916666667,
+  "dec": -5.37405555555556,
   "dark": false
  },
  {
   "name": "097-125",
-  "ra": 83.79011435733133,
-  "dec": -5.356903511400801,
+  "ra": 83.7903333333333,
+  "dec": -5.35691666666667,
   "dark": false
  },
  {
   "name": "102-233",
-  "ra": 83.79203102399804,
-  "dec": -5.3757368447341305,
+  "ra": 83.79225,
+  "dec": -5.37575,
   "dark": false
  },
  {
   "name": "102-021",
-  "ra": 83.79223935733134,
-  "dec": -5.339181289178571,
+  "ra": 83.7924583333333,
+  "dec": -5.33919444444444,
   "dark": false
  },
  {
   "name": "106-156",
-  "ra": 83.79382269066474,
-  "dec": -5.365625733623021,
+  "ra": 83.7940416666667,
+  "dec": -5.36563888888889,
   "dark": false
  },
  {
   "name": "106-417",
-  "ra": 83.79369769066474,
-  "dec": -5.40462573362302,
+  "ra": 83.7939166666667,
+  "dec": -5.40463888888889,
   "dark": false,
   "cutout": "cutouts/106-417.webp",
   "caption": "One of 42 new proplyds discovered in the Orion Nebula, 106-417 is one of the bright proplyds that lies relatively close to the nebula’s brightest star, Theta 1 Orionis C. Resembling a boomerang, this proplyd is surrounded by a shock wave that is caused by stellar wind from the massive Theta 1 Orionis C interacting with gas in the nebula."
  },
  {
   "name": "d109-247",
-  "ra": 83.79519769066474,
-  "dec": -5.37954240028969,
+  "ra": 83.7954166666667,
+  "dec": -5.37955555555556,
   "dark": true
  },
  {
   "name": "d109-327",
-  "ra": 83.79536435733134,
-  "dec": -5.390709066956351,
+  "ra": 83.7955833333333,
+  "dec": -5.39072222222222,
   "dark": true,
   "cutout": "cutouts/109-327.webp",
   "caption": "One of 42 new proplyds discovered in the Orion Nebula, 109-327 is one of the bright proplyds that lies relatively close to the nebula’s brightest star, Theta 1 Orionis C. This tadpole-shaped tail is actually a jet of matter flowing away from the excited cusp."
  },
  {
   "name": "109-449",
-  "ra": 83.79536435733134,
-  "dec": -5.413514622511911,
+  "ra": 83.7955833333333,
+  "dec": -5.41352777777778,
   "dark": false
  },
  {
   "name": "d110-3035",
-  "ra": 83.79557269066474,
-  "dec": -5.50976462251191,
+  "ra": 83.7957916666667,
+  "dec": -5.50977777777778,
   "dark": true,
   "cutout": "cutouts/110-3035.webp",
   "caption": "One of 42 new proplyds discovered in the Orion Nebula, 110-3035 is one of the bright proplyds that lies relatively close to the nebula’s brightest star, Theta 1 Orionis C."
  },
  {
   "name": "d114-426",
-  "ra": 83.79690602399803,
-  "dec": -5.407320178067461,
+  "ra": 83.797125,
+  "dec": -5.40733333333333,
   "dark": true
  },
  {
   "name": "117-025",
-  "ra": 83.79861435733135,
-  "dec": -5.34029240028969,
+  "ra": 83.7988333333333,
+  "dec": -5.34030555555556,
   "dark": false
  },
  {
   "name": "d117-352",
-  "ra": 83.79861435733135,
-  "dec": -5.3977090669563506,
+  "ra": 83.7988333333333,
+  "dec": -5.39772222222222,
   "dark": true
  },
  {
   "name": "119-340",
-  "ra": 83.79936435733134,
-  "dec": -5.3944035114008,
+  "ra": 83.7995833333333,
+  "dec": -5.39441666666667,
   "dark": false
  },
  {
   "name": "d121-192",
-  "ra": 83.80015602399804,
-  "dec": -5.32354240028969,
+  "ra": 83.800375,
+  "dec": -5.32355555555556,
   "dark": true
  },
  {
   "name": "121-434",
-  "ra": 83.80028102399804,
-  "dec": -5.4094035114008,
+  "ra": 83.8005,
+  "dec": -5.40941666666667,
   "dark": false
  },
  {
   "name": "d124-132",
-  "ra": 83.80136435733134,
-  "dec": -5.35873684473413,
+  "ra": 83.8015833333333,
+  "dec": -5.35875,
   "dark": true,
   "cutout": "cutouts/124-132.webp",
   "caption": "One of 42 new proplyds discovered in the Orion Nebula, 124-132 is one of the bright proplyds that lies relatively close to the nebula’s brightest star, Theta 1 Orionis C. This proplyd is surrounded by a shock wave that is caused by stellar wind from the massive Theta 1 Orionis C interacting with gas in the nebula."
  },
  {
   "name": "131-046",
-  "ra": 83.80419769066474,
-  "dec": -5.34607017806746,
+  "ra": 83.8044166666667,
+  "dec": -5.34608333333333,
   "dark": false
  },
  {
   "name": "131-247",
-  "ra": 83.80436435733134,
-  "dec": -5.37979240028969,
+  "ra": 83.8045833333333,
+  "dec": -5.37980555555556,
   "dark": false,
   "cutout": "cutouts/131-247.webp",
   "caption": "One of 42 new proplyds discovered in the Orion Nebula, 131-247 is one of the bright proplyds that lies relatively close to the nebula’s brightest star, Theta 1 Orionis C."
  },
  {
   "name": "d132-042",
-  "ra": 83.80494769066473,
-  "dec": -5.34495906695635,
+  "ra": 83.8051666666667,
+  "dec": -5.34497222222222,
   "dark": true
  },
  {
   "name": "d132-183",
-  "ra": 83.80490602399804,
-  "dec": -5.3091535114008,
+  "ra": 83.805125,
+  "dec": -5.30916666666667,
   "dark": true,
   "cutout": "cutouts/132-1832.webp",
   "caption": "One of 42 new proplyds discovered in the Orion Nebula, 132-1832 is one of the dark proplyds that lies relatively far from the nebula’s brightest star, Theta 1 Orionis C."
  },
  {
   "name": "d135-220",
-  "ra": 83.80607269066473,
-  "dec": -5.37209795584524,
+  "ra": 83.8062916666667,
+  "dec": -5.37211111111111,
   "dark": true
  },
  {
   "name": "138-207",
-  "ra": 83.80723935733134,
-  "dec": -5.36862573362302,
+  "ra": 83.8074583333333,
+  "dec": -5.36863888888889,
   "dark": false
  },
  {
   "name": "139-320",
-  "ra": 83.80778102399805,
-  "dec": -5.38893128917857,
+  "ra": 83.808,
+  "dec": -5.38894444444444,
   "dark": false
  },
  {
   "name": "140-1952",
-  "ra": 83.80832269066474,
-  "dec": -5.33112573362302,
+  "ra": 83.8085416666667,
+  "dec": -5.33113888888889,
   "dark": false
  },
  {
   "name": "d141-520",
-  "ra": 83.80832269066474,
-  "dec": -5.42232017806746,
+  "ra": 83.8085416666667,
+  "dec": -5.42233333333333,
   "dark": true,
   "cutout": "cutouts/141-520.webp",
   "caption": "One of 42 new proplyds discovered in the Orion Nebula, 141-520 is one of the bright proplyds that lies relatively close to the nebula’s brightest star, Theta 1 Orionis C. Resembling a tiny jellyfish, this proplyd is surrounded by a shock wave that is caused by stellar wind from the massive Theta 1 Orionis C interacting with gas in the nebula."
  },
  {
   "name": "d141-301",
-  "ra": 83.80873935733133,
-  "dec": -5.38362573362302,
+  "ra": 83.8089583333333,
+  "dec": -5.38363888888889,
   "dark": true
  },
  {
   "name": "143-425",
-  "ra": 83.80919769066475,
-  "dec": -5.40687573362302,
+  "ra": 83.8094166666667,
+  "dec": -5.40688888888889,
   "dark": false
  },
  {
   "name": "d143-522",
-  "ra": 83.80953102399803,
-  "dec": -5.42282017806746,
+  "ra": 83.80975,
+  "dec": -5.42283333333333,
   "dark": true
  },
  {
   "name": "144-334",
-  "ra": 83.80969769066473,
-  "dec": -5.3926812891785705,
+  "ra": 83.8099166666667,
+  "dec": -5.39269444444444,
   "dark": false
  },
  {
   "name": "d147-323",
-  "ra": 83.81111435733133,
-  "dec": -5.3897090669563505,
+  "ra": 83.8113333333333,
+  "dec": -5.38972222222222,
   "dark": true
  },
  {
   "name": "150-231",
-  "ra": 83.81236435733133,
-  "dec": -5.3752924002896805,
+  "ra": 83.8125833333333,
+  "dec": -5.37530555555555,
   "dark": false
  },
  {
   "name": "152-319",
-  "ra": 83.81311435733134,
-  "dec": -5.388570178067461,
+  "ra": 83.8133333333333,
+  "dec": -5.38858333333333,
   "dark": false
  },
  {
   "name": "152-738",
-  "ra": 83.81315602399803,
-  "dec": -5.46048684473413,
+  "ra": 83.813375,
+  "dec": -5.4605,
   "dark": false
  },
  {
   "name": "153-1902",
-  "ra": 83.81373935733134,
-  "dec": -5.31726462251191,
+  "ra": 83.8139583333333,
+  "dec": -5.31727777777778,
   "dark": false
  },
  {
   "name": "154-324",
-  "ra": 83.81373935733134,
-  "dec": -5.3900424002896905,
+  "ra": 83.8139583333333,
+  "dec": -5.39005555555556,
   "dark": false
  },
  {
   "name": "154-225",
-  "ra": 83.81382269066474,
-  "dec": -5.3737090669563505,
+  "ra": 83.8140416666667,
+  "dec": -5.37372222222222,
   "dark": false
  },
  {
   "name": "d154-240",
-  "ra": 83.81386435733134,
-  "dec": -5.3777646225119105,
+  "ra": 83.8140833333333,
+  "dec": -5.37777777777778,
   "dark": true,
   "cutout": "cutouts/154-240.webp",
   "caption": "One of 42 new proplyds discovered in the Orion Nebula, 154-240 is one of the bright proplyds that lies relatively close to the nebula’s brightest star, Theta 1 Orionis C. This tadpole-shaped tail is actually a jet of matter flowing away from the excited cusp."
  },
  {
   "name": "d155-338",
-  "ra": 83.81444769066474,
-  "dec": -5.39373684473413,
+  "ra": 83.8146666666667,
+  "dec": -5.39375,
   "dark": true
  },
  {
   "name": "156-403",
-  "ra": 83.81482269066474,
-  "dec": -5.400847955845241,
+  "ra": 83.8150416666667,
+  "dec": -5.40086111111111,
   "dark": false
  },
  {
   "name": "157-533",
-  "ra": 83.81507269066473,
-  "dec": -5.42584795584524,
+  "ra": 83.8152916666667,
+  "dec": -5.42586111111111,
   "dark": false
  },
  {
   "name": "157-323",
-  "ra": 83.81528102399804,
-  "dec": -5.38957017806746,
+  "ra": 83.8155,
+  "dec": -5.38958333333333,
   "dark": false
  },
  {
   "name": "d158-326",
-  "ra": 83.81557269066474,
-  "dec": -5.39073684473413,
+  "ra": 83.8157916666667,
+  "dec": -5.39075,
   "dark": true
  },
  {
   "name": "d158-327",
-  "ra": 83.81578102399804,
-  "dec": -5.39043128917857,
+  "ra": 83.816,
+  "dec": -5.39044444444444,
   "dark": true
  },
  {
   "name": "158-323",
-  "ra": 83.81573935733134,
-  "dec": -5.38957017806746,
+  "ra": 83.8159583333333,
+  "dec": -5.38958333333333,
   "dark": false
  },
  {
   "name": "159-338",
-  "ra": 83.81603102399804,
-  "dec": -5.3938757336230205,
+  "ra": 83.81625,
+  "dec": -5.39388888888889,
   "dark": false,
   "cutout": "cutouts/159-338.webp",
   "caption": "One of 42 new proplyds discovered in the Orion Nebula, 159-338 is one of the bright proplyds that lies relatively close to the nebula’s brightest star, Theta 1 Orionis C. This tadpole-shaped tail is actually a jet of matter flowing away from the excited cusp."
  },
  {
   "name": "d159-418",
-  "ra": 83.81603102399804,
-  "dec": -5.40493128917857,
+  "ra": 83.81625,
+  "dec": -5.40494444444444,
   "dark": true
  },
  {
   "name": "159-350",
-  "ra": 83.81623935733134,
-  "dec": -5.397209066956351,
+  "ra": 83.8164583333333,
+  "dec": -5.39722222222222,
   "dark": false
  },
  {
   "name": "160-353",
-  "ra": 83.81644769066475,
-  "dec": -5.39807017806746,
+  "ra": 83.8166666666667,
+  "dec": -5.39808333333333,
   "dark": false
  },
  {
   "name": "161-324",
-  "ra": 83.81669769066474,
-  "dec": -5.39009795584524,
+  "ra": 83.8169166666667,
+  "dec": -5.39011111111111,
   "dark": false
  },
  {
   "name": "d161-328",
-  "ra": 83.81673935733134,
-  "dec": -5.39107017806746,
+  "ra": 83.8169583333333,
+  "dec": -5.39108333333333,
   "dark": true
  },
  {
   "name": "161-314",
-  "ra": 83.81686435733134,
-  "dec": -5.387292400289691,
+  "ra": 83.8170833333333,
+  "dec": -5.38730555555556,
   "dark": false
  },
  {
   "name": "163-317",
-  "ra": 83.81761435733134,
-  "dec": -5.387931289178571,
+  "ra": 83.8178333333333,
+  "dec": -5.38794444444444,
   "dark": false
  },
  {
   "name": "d163-026",
-  "ra": 83.81765602399804,
-  "dec": -5.3404035114008,
+  "ra": 83.817875,
+  "dec": -5.34041666666667,
   "dark": true
  },
  {
   "name": "d163-222",
-  "ra": 83.81769769066474,
-  "dec": -5.3726535114008005,
+  "ra": 83.8179166666667,
+  "dec": -5.37266666666667,
   "dark": true
  },
  {
   "name": "163-249",
-  "ra": 83.81782269066474,
-  "dec": -5.38029240028969,
+  "ra": 83.8180416666667,
+  "dec": -5.38030555555556,
   "dark": false
  },
  {
   "name": "164-511",
-  "ra": 83.81794769066474,
-  "dec": -5.41932017806746,
+  "ra": 83.8181666666667,
+  "dec": -5.41933333333333,
   "dark": false
  },
  {
   "name": "165-235",
-  "ra": 83.81844769066474,
-  "dec": -5.37643128917857,
+  "ra": 83.8186666666667,
+  "dec": -5.37644444444444,
   "dark": false
  },
  {
   "name": "d165-254",
-  "ra": 83.81869769066473,
-  "dec": -5.38157017806746,
+  "ra": 83.8189166666667,
+  "dec": -5.38158333333333,
   "dark": true,
   "cutout": "cutouts/165-254.webp",
   "caption": "One of 42 new proplyds discovered in the Orion Nebula, 294-606 is one of the dark proplyds that lies relatively far from the nebula’s brightest star, Theta 1 Orionis C."
  },
  {
   "name": "166-519",
-  "ra": 83.81886435733134,
-  "dec": -5.42157017806746,
+  "ra": 83.8190833333333,
+  "dec": -5.42158333333333,
   "dark": false
  },
  {
   "name": "166-250",
-  "ra": 83.81890602399804,
-  "dec": -5.3806535114008005,
+  "ra": 83.819125,
+  "dec": -5.38066666666667,
   "dark": false
  },
  {
   "name": "166-316",
-  "ra": 83.81898935733133,
-  "dec": -5.387820178067461,
+  "ra": 83.8192083333333,
+  "dec": -5.38783333333333,
   "dark": false
  },
  {
   "name": "d167-231",
-  "ra": 83.81948935733134,
-  "dec": -5.375347955845241,
+  "ra": 83.8197083333333,
+  "dec": -5.37536111111111,
   "dark": true
  },
  {
   "name": "167-317",
-  "ra": 83.81957269066474,
-  "dec": -5.387820178067461,
+  "ra": 83.8197916666667,
+  "dec": -5.38783333333333,
   "dark": false
  },
  {
   "name": "168-328",
-  "ra": 83.81961435733135,
-  "dec": -5.39112573362302,
+  "ra": 83.8198333333333,
+  "dec": -5.39113888888889,
   "dark": false
  },
  {
   "name": "168-235",
-  "ra": 83.81990602399804,
-  "dec": -5.37626462251191,
+  "ra": 83.820125,
+  "dec": -5.37627777777778,
   "dark": false
  },
  {
   "name": "168-326",
-  "ra": 83.81994769066473,
-  "dec": -5.39062573362302,
+  "ra": 83.8201666666667,
+  "dec": -5.39063888888889,
   "dark": false
  },
  {
   "name": "169-338",
-  "ra": 83.82011435733133,
-  "dec": -5.393903511400801,
+  "ra": 83.8203333333333,
+  "dec": -5.39391666666667,
   "dark": false
  },
  {
   "name": "d170-249",
-  "ra": 83.82048935733134,
-  "dec": -5.38018128917857,
+  "ra": 83.8207083333333,
+  "dec": -5.38019444444444,
   "dark": true,
   "cutout": "cutouts/170-249.webp",
   "caption": "One of 42 new proplyds discovered in the Orion Nebula, 170-249 is one of the bright proplyds that lies relatively close to the nebula’s brightest star, Theta 1 Orionis C. The tadpole-shaped tail is actually a jet of matter flowing away from the excited cusp."
  },
  {
   "name": "170-337",
-  "ra": 83.82061435733134,
-  "dec": -5.39362573362302,
+  "ra": 83.8208333333333,
+  "dec": -5.39363888888889,
   "dark": false
  },
  {
   "name": "d171-340",
-  "ra": 83.82082269066474,
-  "dec": -5.39437573362302,
+  "ra": 83.8210416666667,
+  "dec": -5.39438888888889,
   "dark": true,
   "cutout": "cutouts/171-340.webp",
   "caption": "One of 42 new proplyds discovered in the Orion Nebula, 171-340 is one of the bright proplyds that lies relatively close to the nebula’s brightest star, Theta 1 Orionis C."
  },
  {
   "name": "171-334",
-  "ra": 83.82086435733135,
-  "dec": -5.3927924002896805,
+  "ra": 83.8210833333333,
+  "dec": -5.39280555555555,
   "dark": false
  },
  {
   "name": "d172-028",
-  "ra": 83.82153102399803,
-  "dec": -5.341014622511911,
+  "ra": 83.82175,
+  "dec": -5.34102777777778,
   "dark": true
  },
  {
   "name": "173-341",
-  "ra": 83.82194769066474,
-  "dec": -5.394847955845241,
+  "ra": 83.8221666666667,
+  "dec": -5.39486111111111,
   "dark": false
  },
  {
   "name": "d174-236",
-  "ra": 83.82203102399804,
-  "dec": -5.376597955845241,
+  "ra": 83.82225,
+  "dec": -5.37661111111111,
   "dark": true
  },
  {
   "name": "174-414",
-  "ra": 83.82223935733134,
-  "dec": -5.40379240028969,
+  "ra": 83.8224583333333,
+  "dec": -5.40380555555556,
   "dark": false
  },
  {
   "name": "175-251",
-  "ra": 83.82261435733135,
-  "dec": -5.38093128917857,
+  "ra": 83.8228333333333,
+  "dec": -5.38094444444444,
   "dark": false
  },
  {
   "name": "d175-355",
-  "ra": 83.82286435733134,
-  "dec": -5.39862573362302,
+  "ra": 83.8230833333333,
+  "dec": -5.39863888888889,
   "dark": true
  },
  {
   "name": "d176-543",
-  "ra": 83.82290602399804,
-  "dec": -5.42851462251191,
+  "ra": 83.823125,
+  "dec": -5.42852777777778,
   "dark": true
  },
  {
   "name": "176-325",
-  "ra": 83.82290602399804,
-  "dec": -5.3902368447341305,
+  "ra": 83.823125,
+  "dec": -5.39025,
   "dark": false
  },
  {
   "name": "d177-341",
-  "ra": 83.82340602399805,
-  "dec": -5.39468128917857,
+  "ra": 83.823625,
+  "dec": -5.39469444444444,
   "dark": true,
   "cutout": "cutouts/177-341E.webp",
   "caption": "One of 42 new proplyds discovered in the Orion Nebula, 177-341E is one of the bright proplyds that lies relatively close to the nebula’s brightest star, Theta 1 Orionis C. The tadpole-shaped tail is actually a jet of matter flowing away from the excited cusp."
  },
  {
   "name": "177-454",
-  "ra": 83.82348935733134,
-  "dec": -5.41495906695635,
+  "ra": 83.8237083333333,
+  "dec": -5.41497222222222,
   "dark": false
  },
  {
   "name": "d177-541",
-  "ra": 83.82357269066473,
-  "dec": -5.42798684473413,
+  "ra": 83.8237916666667,
+  "dec": -5.428,
   "dark": true,
   "cutout": "cutouts/177-541.webp",
   "caption": "One of 42 new proplyds discovered in the Orion Nebula, 177-541 is one of the bright proplyds that lies relatively close to the nebula’s brightest star, Theta 1 Orionis C."
  },
  {
   "name": "177-444",
-  "ra": 83.82365602399804,
-  "dec": -5.4120979558452404,
+  "ra": 83.823875,
+  "dec": -5.41211111111111,
   "dark": false
  },
  {
   "name": "d179-353",
-  "ra": 83.82461435733134,
-  "dec": -5.39820906695635,
+  "ra": 83.8248333333333,
+  "dec": -5.39822222222222,
   "dark": true
  },
  {
   "name": "180-331",
-  "ra": 83.82494769066474,
-  "dec": -5.39187573362302,
+  "ra": 83.8251666666667,
+  "dec": -5.39188888888889,
   "dark": false,
   "cutout": "cutouts/180-331.webp",
   "caption": "One of 42 new proplyds discovered in the Orion Nebula, 180-331 is one of the bright proplyds that lies relatively close to the nebula’s brightest star, Theta 1 Orionis C. This tadpole-shaped proplyd’s tail is actually a jet of matter flowing away from the excited cusp."
  },
  {
   "name": "d181-247",
-  "ra": 83.82511435733134,
-  "dec": -5.37973684473413,
+  "ra": 83.8253333333333,
+  "dec": -5.37975,
   "dark": true
  },
  {
   "name": "d181-825",
-  "ra": 83.82519769066474,
-  "dec": -5.473597955845241,
+  "ra": 83.8254166666667,
+  "dec": -5.47361111111111,
   "dark": true,
   "cutout": "cutouts/181-825.webp",
   "caption": "One of 42 new proplyds discovered in the Orion Nebula, 181-825 is one of the bright proplyds that lies relatively close to the nebula’s brightest star, Theta 1 Orionis C. Resembling a tiny jellyfish, this proplyd is surrounded by a shock wave that is caused by stellar wind from the massive Theta 1 Orionis C interacting with gas in the nebula."
  },
  {
   "name": "d182-332",
-  "ra": 83.82557269066474,
-  "dec": -5.392097955845241,
+  "ra": 83.8257916666667,
+  "dec": -5.39211111111111,
   "dark": true
  },
  {
   "name": "d182-413",
-  "ra": 83.82569769066474,
-  "dec": -5.403709066956351,
+  "ra": 83.8259166666667,
+  "dec": -5.40372222222222,
   "dark": true
  },
  {
   "name": "182-316",
-  "ra": 83.82578102399803,
-  "dec": -5.387681289178571,
+  "ra": 83.826,
+  "dec": -5.38769444444444,
   "dark": false
  },
  {
   "name": "183-439",
-  "ra": 83.82594769066473,
-  "dec": -5.410736844734131,
+  "ra": 83.8261666666667,
+  "dec": -5.41075,
   "dark": false
  },
  {
   "name": "d183-419",
-  "ra": 83.82607269066474,
-  "dec": -5.405209066956351,
+  "ra": 83.8262916666667,
+  "dec": -5.40522222222222,
   "dark": true
  },
  {
   "name": "d183-405",
-  "ra": 83.82615602399804,
-  "dec": -5.40129240028969,
+  "ra": 83.826375,
+  "dec": -5.40130555555556,
   "dark": true
  },
  {
   "name": "184-427",
-  "ra": 83.82623935733135,
-  "dec": -5.4074035114008,
+  "ra": 83.8264583333333,
+  "dec": -5.40741666666667,
   "dark": false
  },
  {
   "name": "184-520",
-  "ra": 83.82665602399804,
-  "dec": -5.42198684473413,
+  "ra": 83.826875,
+  "dec": -5.422,
   "dark": false
  },
  {
   "name": "189-329",
-  "ra": 83.82840602399804,
-  "dec": -5.391347955845241,
+  "ra": 83.828625,
+  "dec": -5.39136111111111,
   "dark": false
  },
  {
   "name": "191-350",
-  "ra": 83.82923935733135,
-  "dec": -5.397070178067461,
+  "ra": 83.8294583333333,
+  "dec": -5.39708333333333,
   "dark": false
  },
  {
   "name": "d191-232",
-  "ra": 83.82946852399805,
-  "dec": -5.37537573362302,
+  "ra": 83.8296875,
+  "dec": -5.37538888888889,
   "dark": true
  },
  {
   "name": "d197-427",
-  "ra": 83.83169769066474,
-  "dec": -5.407320178067461,
+  "ra": 83.8319166666667,
+  "dec": -5.40733333333333,
   "dark": true
  },
  {
   "name": "198-222",
-  "ra": 83.83236435733134,
-  "dec": -5.3726535114008005,
+  "ra": 83.8325833333333,
+  "dec": -5.37266666666667,
   "dark": false,
   "cutout": "cutouts/198-222.webp",
   "caption": "One of 42 new proplyds discovered in the Orion Nebula, 198-222 is one of the bright proplyds that lies relatively close to the nebula’s brightest star, Theta 1 Orionis C. The tadpole-shaped tail is actually a jet of matter flowing away from the excited cusp."
  },
  {
   "name": "198-448",
-  "ra": 83.83244769066474,
-  "dec": -5.41326462251191,
+  "ra": 83.8326666666667,
+  "dec": -5.41327777777778,
   "dark": false
  },
  {
   "name": "201-534",
-  "ra": 83.83373935733134,
-  "dec": -5.426014622511911,
+  "ra": 83.8339583333333,
+  "dec": -5.42602777777778,
   "dark": false
  },
  {
   "name": "202-228",
-  "ra": 83.83373935733134,
-  "dec": -5.37451462251191,
+  "ra": 83.8339583333333,
+  "dec": -5.37452777777778,
   "dark": false,
   "cutout": "cutouts/202-228.webp",
   "caption": "One of 42 new proplyds discovered in the Orion Nebula, 202-228 is one of the bright proplyds that lies relatively close to the nebula’s brightest star, Theta 1 Orionis C."
  },
  {
   "name": "d203-504",
-  "ra": 83.83423935733134,
-  "dec": -5.41773684473413,
+  "ra": 83.8344583333333,
+  "dec": -5.41775,
   "dark": true
  },
  {
   "name": "d203-506",
-  "ra": 83.83444769066475,
-  "dec": -5.418181289178571,
+  "ra": 83.8346666666667,
+  "dec": -5.41819444444444,
   "dark": true,
   "cutout": "cutouts/203-506.webp",
   "caption": "One of 42 new proplyds discovered in the Orion Nebula, 203-506 is one of the dark proplyds that lies relatively far from the nebula’s brightest star, Theta 1 Orionis C."
  },
  {
   "name": "205-330",
-  "ra": 83.83503102399804,
-  "dec": -5.39157017806746,
+  "ra": 83.83525,
+  "dec": -5.39158333333333,
   "dark": false
  },
  {
   "name": "205-052",
-  "ra": 83.83528102399804,
-  "dec": -5.34779240028969,
+  "ra": 83.8355,
+  "dec": -5.34780555555556,
   "dark": false
  },
  {
   "name": "d205-421",
-  "ra": 83.83536435733134,
-  "dec": -5.40576462251191,
+  "ra": 83.8355833333333,
+  "dec": -5.40577777777778,
   "dark": true,
   "cutout": "cutouts/205-421.webp",
   "caption": "One of 42 new proplyds discovered in the Orion Nebula, 205-421 is one of the bright proplyds that lies relatively close to the nebula’s brightest star, Theta 1 Orionis C. The tadpole-shaped tail is actually a jet of matter flowing away from the excited cusp."
  },
  {
   "name": "d206-446",
-  "ra": 83.83573935733133,
-  "dec": -5.4128479558452405,
+  "ra": 83.8359583333333,
+  "dec": -5.41286111111111,
   "dark": true,
   "cutout": "cutouts/206-446.webp",
   "caption": "One of 42 new proplyds discovered in the Orion Nebula, 206-446 is one of the bright proplyds that lies relatively close to the nebula’s brightest star, Theta 1 Orionis C. Resembling a head with a ponytail extending from it, this proplyd’s strange shape can be attributed to a jet of matter flowing away from its centre."
  },
  {
   "name": "208-122",
-  "ra": 83.83661435733134,
-  "dec": -5.35595906695635,
+  "ra": 83.8368333333333,
+  "dec": -5.35597222222222,
   "dark": false
  },
  {
   "name": "212-557",
-  "ra": 83.83794769066473,
-  "dec": -5.43245906695635,
+  "ra": 83.8381666666667,
+  "dec": -5.43247222222222,
   "dark": false
  },
  {
   "name": "212-260",
-  "ra": 83.83828102399804,
-  "dec": -5.38318128917857,
+  "ra": 83.8385,
+  "dec": -5.38319444444444,
   "dark": false
  },
  {
   "name": "213-346",
-  "ra": 83.83857269066473,
-  "dec": -5.39609795584524,
+  "ra": 83.8387916666667,
+  "dec": -5.39611111111111,
   "dark": false
  },
  {
   "name": "215-317",
-  "ra": 83.83940602399804,
-  "dec": -5.387931289178571,
+  "ra": 83.839625,
+  "dec": -5.38794444444444,
   "dark": false
  },
  {
   "name": "d216-0939",
-  "ra": 83.83965602399805,
-  "dec": -5.16079240028969,
+  "ra": 83.839875,
+  "dec": -5.16080555555556,
   "dark": true
  },
  {
   "name": "218-339",
-  "ra": 83.84048935733134,
-  "dec": -5.394209066956351,
+  "ra": 83.8407083333333,
+  "dec": -5.39422222222222,
   "dark": false
  },
  {
   "name": "d218-354",
-  "ra": 83.84065602399804,
-  "dec": -5.3982368447341305,
+  "ra": 83.840875,
+  "dec": -5.39825,
   "dark": true
  },
  {
   "name": "d218-529",
-  "ra": 83.84073935733134,
-  "dec": -5.424514622511911,
+  "ra": 83.8409583333333,
+  "dec": -5.42452777777778,
   "dark": true
  },
  {
   "name": "221-433",
-  "ra": 83.84182269066474,
-  "dec": -5.40907017806746,
+  "ra": 83.8420416666667,
+  "dec": -5.40908333333333,
   "dark": false
  },
  {
   "name": "224-728",
-  "ra": 83.84303102399804,
-  "dec": -5.45784795584524,
+  "ra": 83.84325,
+  "dec": -5.45786111111111,
   "dark": false
  },
  {
   "name": "228-548",
-  "ra": 83.84490602399804,
-  "dec": -5.429847955845241,
+  "ra": 83.845125,
+  "dec": -5.42986111111111,
   "dark": false
  },
  {
   "name": "231-502",
-  "ra": 83.84628102399805,
-  "dec": -5.417264622511911,
+  "ra": 83.8465,
+  "dec": -5.41727777777778,
   "dark": false
  },
  {
   "name": "232-453",
-  "ra": 83.84648935733134,
-  "dec": -5.4146535114008,
+  "ra": 83.8467083333333,
+  "dec": -5.41466666666667,
   "dark": false
  },
  {
   "name": "236-527",
-  "ra": 83.84811435733134,
-  "dec": -5.423986844734131,
+  "ra": 83.8483333333333,
+  "dec": -5.424,
   "dark": false
  },
  {
   "name": "237-627",
-  "ra": 83.84836435733133,
-  "dec": -5.440820178067461,
+  "ra": 83.8485833333333,
+  "dec": -5.44083333333333,
   "dark": false
  },
  {
   "name": "d239-334",
-  "ra": 83.84923935733134,
-  "dec": -5.39276462251191,
+  "ra": 83.8494583333333,
+  "dec": -5.39277777777778,
   "dark": true
  },
  {
   "name": "239-510",
-  "ra": 83.84969769066474,
-  "dec": -5.419375733623021,
+  "ra": 83.8499166666667,
+  "dec": -5.41938888888889,
   "dark": false
  },
  {
   "name": "240-314",
-  "ra": 83.84998935733134,
-  "dec": -5.3871535114008005,
+  "ra": 83.8502083333333,
+  "dec": -5.38716666666667,
   "dark": false
  },
  {
   "name": "242-519",
-  "ra": 83.85086435733135,
-  "dec": -5.421820178067461,
+  "ra": 83.8510833333333,
+  "dec": -5.42183333333333,
   "dark": false
  },
  {
   "name": "d244-440",
-  "ra": 83.85161435733134,
-  "dec": -5.41104240028969,
+  "ra": 83.8518333333333,
+  "dec": -5.41105555555556,
   "dark": true
  },
  {
   "name": "245-632",
-  "ra": 83.85169769066474,
-  "dec": -5.44204240028969,
+  "ra": 83.8519166666667,
+  "dec": -5.44205555555556,
   "dark": false
  },
  {
   "name": "245-502",
-  "ra": 83.85190602399804,
-  "dec": -5.41707017806746,
+  "ra": 83.852125,
+  "dec": -5.41708333333333,
   "dark": false
  },
  {
   "name": "247-436",
-  "ra": 83.85269769066474,
-  "dec": -5.4098757336230205,
+  "ra": 83.8529166666667,
+  "dec": -5.40988888888889,
   "dark": false
  },
  {
   "name": "250-439",
-  "ra": 83.85407269066474,
-  "dec": -5.410653511400801,
+  "ra": 83.8542916666667,
+  "dec": -5.41066666666667,
   "dark": false
  },
  {
   "name": "d252-457",
-  "ra": 83.85482269066473,
-  "dec": -5.41587573362302,
+  "ra": 83.8550416666667,
+  "dec": -5.41588888888889,
   "dark": true
  },
  {
   "name": "d253-1536",
-  "ra": 83.85519769066474,
-  "dec": -5.259847955845241,
+  "ra": 83.8554166666667,
+  "dec": -5.25986111111111,
   "dark": true
  },
  {
   "name": "264-532",
-  "ra": 83.85986435733133,
-  "dec": -5.4254035114008,
+  "ra": 83.8600833333333,
+  "dec": -5.42541666666667,
   "dark": false
  },
  {
   "name": "d280-1720",
-  "ra": 83.86661435733134,
-  "dec": -5.288931289178571,
+  "ra": 83.8668333333333,
+  "dec": -5.28894444444444,
   "dark": true
  },
  {
   "name": "282-458",
-  "ra": 83.86732269066474,
-  "dec": -5.416153511400801,
+  "ra": 83.8675416666667,
+  "dec": -5.41616666666667,
   "dark": false
  },
  {
   "name": "d294-606",
-  "ra": 83.87261435733134,
-  "dec": -5.4351535114008005,
+  "ra": 83.8728333333333,
+  "dec": -5.43516666666667,
   "dark": true,
   "cutout": "cutouts/294-606.webp",
   "caption": "One of 42 new proplyds discovered in the Orion Nebula, 294-606 is one of the dark proplyds that lies relatively far from the nebula’s brightest star, Theta 1 Orionis C."
  },
  {
   "name": "d347-1535",
-  "ra": 83.89423935733134,
-  "dec": -5.2596535114008,
+  "ra": 83.8944583333333,
+  "dec": -5.25966666666667,
   "dark": true,
   "cutout": "cutouts/347-1535.webp",
   "caption": "One of 42 new proplyds discovered in the Orion Nebula, 347-1535 is one of the dark proplyds that lies relatively far from the nebula’s brightest star, Theta 1 Orionis C."

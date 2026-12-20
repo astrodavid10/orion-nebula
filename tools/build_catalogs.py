@@ -4,9 +4,12 @@ Run from the repo root:  python tools/build_catalogs.py
 
 Inputs (_authoring/):
   proplyds_data(150).ts, jumbo_data(42).ts
-      The exact tables the 2023 app plotted. Their RA/Dec already include the
-      small offsets applied by datamod.py (see _authoring/README.txt), so the
-      markers land where they did in 2023.
+      The tables the 2023 app plotted: names, masses, separations. Their RA/Dec
+      carry a constant nudge (datamod.py: JuMBOs 0.86" W, 0.25" N; proplyds
+      0.79" W) that matched the markers to the 2023 NIRCam placement, which
+      was itself about 0.85" off. The imagery is now registered to Gaia DR3, so
+  proplyd_data.csv, jumbos_data.csv
+      supply the published, un-nudged positions, matched by name.
   proplyds/heic0917*.tif
       30 HST proplyd cutouts (ESA/Hubble heic0917). Each TIFF's XMP dc:title is
       the proplyd's name and its ImageDescription is ESA's caption.
@@ -33,6 +36,12 @@ def csv_rows_from_ts(path: Path):
     text = path.read_text(encoding="utf-8")
     body = text[text.index("`") + 1:text.rindex("`")].strip()
     return list(csv.reader(io.StringIO(body)))
+
+
+def published_positions(path: Path):
+    """Name -> (ra, dec) from an original (un-nudged) catalog CSV."""
+    rows = list(csv.reader(path.open(encoding="utf-8")))
+    return {r[0]: (float(r[1]), float(r[2])) for r in rows[1:]}
 
 
 def tiff_meta(path: Path):
@@ -83,10 +92,12 @@ def main():
         cutouts[key(title)] = {"cutout": f"cutouts/{fname}", "caption": caption, "hst": title, "image": im}
 
     rows = csv_rows_from_ts(AUTH / "proplyds_data(150).ts")
+    pos = published_positions(AUTH / "proplyd_data.csv")
     proplyds = []
     matched = 0
-    for name, ra, dec in (r[:3] for r in rows[1:]):
-        rec = {"name": name, "ra": float(ra), "dec": float(dec), "dark": name.lower().startswith("d")}
+    for name in (r[0] for r in rows[1:]):
+        ra, dec = pos[name]
+        rec = {"name": name, "ra": ra, "dec": dec, "dark": name.lower().startswith("d")}
         c = cutouts.get(key(name))
         if c:
             # Only cutouts that match a plotted proplyd are written (and shipped).
@@ -96,12 +107,14 @@ def main():
         proplyds.append(rec)
 
     rows = csv_rows_from_ts(AUTH / "jumbo_data(42).ts")
+    pos = published_positions(AUTH / "jumbos_data.csv")
     jumbos = []
     for r in rows[1:]:
         # Flattened two-row header; by value the columns after DEC are:
         # primary M (Msun), primary Av, secondary M, secondary Av,
         # projected separation (au), tertiary M, tertiary Av.
-        name, ra, dec = r[0], float(r[1]), float(r[2])
+        name = r[0]
+        ra, dec = pos[name]
         masses = [float(r[3]), float(r[5])]
         if len(r) > 8 and r[8] not in ("", "-"):
             masses.append(float(r[8]))

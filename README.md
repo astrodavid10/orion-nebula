@@ -1,11 +1,15 @@
 # Orion Nebula Explorer
 
-The Orion Nebula through eleven telescopes, from backyard astrophotography to
-the James Webb Space Telescope, all placed on the sky at once in WorldWide
-Telescope, each with its own opacity slider in the Layers panel. Rings
+The Orion Nebula in seven views from five telescopes, from backyard
+astrophotography to NASA's Nancy Grace Roman Space Telescope and the James Webb
+Space Telescope, all placed on the sky at once in WorldWide Telescope, each with
+its own opacity slider in the Layers panel. Rings
 mark 150 proplyds (young stars with planet-forming disks) and diamonds mark 42
 JuMBOs (free-floating Jupiter-mass binary objects); select one for a card with
-its details and, for 23 proplyds, a Hubble close-up.
+its details and, for 23 proplyds, a Hubble close-up. Built by Cupola Creative
+Labs with the CosmicDS toolkit.
+
+Live site: https://cupola.studio/orion-nebula/
 
 This is the 2026 rebuild of the 2023 CosmicDS mini data story
 (`minids/Orion-Nebula`, live at web.wwtassets.org/specials/2023/orion-nebula/),
@@ -25,12 +29,18 @@ The all-sky base is NASA's Deep Star Maps 2020 (`bgName` in `src/main.ts`);
 the menu's sky-survey list still switches it. As in the 2023 app, every Place in `public/orion.wtml` is added once at boot as
 an `ImageSetLayer` and stays on the sky; nothing is swapped or deleted.
 
-- **Order:** widest footprint (Place `ZoomLevel`) at the bottom, so each smaller,
-  sharper image draws over the wider ones. This is the 2023 order (reverse WTML)
-  except that Spitzer now sits above the wider HAWK-I.
-- **Opening set:** `DEFAULT_SHOWN` in `orion-viewer.vue` (Harbison, VISTA and the
-  NIRCam short-wavelength start image) at 100%, the rest at 0%. The panel's
-  Reset returns to this set.
+- **Order:** `public/orion.wtml` lists the stack top first: the sharpest,
+  smallest images first (MIRI, NIRCam, Hubble, Spitzer), then Roman, then the
+  wide backyard view at the bottom. Each Place's `ZoomLevel` only sets how a
+  fly-to frames it (Roman's, 4.2, keeps its rotated corners out of view up to about a 2:1 screen).
+- **Images:** seven, slimmed from eleven in December 2026. Roman's 1.7° mosaic
+  at about 0.1″ per pixel made VISTA, ESO/VST, HAWK-I and Don McCrady's image
+  redundant; the full Hubble mosaic (heic0601a) replaced the Orion Bar crop
+  (heic0601d) under the same name, and the NIRCam Orion Bar image (weic2315b)
+  went because the NIRCam mosaics cover it.
+- **Opening set:** `DEFAULT_SHOWN` in `orion-viewer.vue` (Harbison under the
+  Roman start image) at 100%, the rest at 0%. The panel's Reset returns to this
+  set.
 - **Hidden layers are disabled**, not just transparent: the engine's draw loop
   checks only `enabled`, so a 0% layer would still be drawn and fetch its tiles
   (about 150 extra tiles at startup with the opening set).
@@ -43,7 +53,7 @@ an `ImageSetLayer` and stays on the sky; nothing is swapped or deleted.
   opening set plus the image it flies to.
 - This reverses audit item O2 (one image at a time with crossfades), and
   compare mode is gone: two sliders do the same job.
-- Known look: each image's own dark sky (e.g. the NIRCam mosaics, VISTA)
+- Known look: each image's own dark sky (e.g. the NIRCam mosaics)
   covers the layers below it, so smaller images show as dark-edged rectangles,
   as in 2023. It is image content, not padding: every tile set already has
   transparent margins, so re-tiling would not change it.
@@ -74,22 +84,44 @@ yarn test           # Playwright smoke suite against dist/ (build first)
 | `?debug=1` | Install `window.orionApp` for the console. |
 
 Set `VUE_APP_PUBLIC_URL` at build time for the kiosk take-home QR and the
-social-preview tags (the deploy workflow sets it to the GitHub Pages URL).
+social-preview tags (the deploy workflow sets it to https://cupola.studio/orion-nebula/).
 
 ## Data and authoring
 
-- `public/orion.wtml`: `OrionNebula_v10.wtml` (2023) with every URL upgraded to
-  https; the 2023 app loaded it over http. `_authoring/` keeps the original and
-  the earlier v3/v6 versions.
+- `public/orion.wtml`: started as `OrionNebula_v10.wtml` (2023) with every URL
+  upgraded to https; `_authoring/` keeps the original and the earlier v3/v6
+  versions. Roman's Place comes from the Roman first-images WTML (December
+  2026) and the Hubble mosaic from
+  `data1.wwtassets.org/cosmicds-data/heic0601a/index_rel.wtml`.
+- **Registration to Gaia DR3** (December 2026). Each layer was rendered alone in
+  small fields, its star centroids matched to Gaia DR3 positions, and its
+  `CenterX`/`CenterY` shifted by the median offset. A pure shift was enough: no
+  layer showed a rotation or scale error.
+
+  | Layer | Off by, before | After (worst field) |
+  |---|---|---|
+  | Roman | 3.4″ (1.6″ W, 3.0″ N), uniform over the mosaic | 0.25″ inner, 0.37″ at the edges |
+  | NIRCam short and long | 0.85″ (0.8″ W, 0.3″ N) | 0.10″ |
+  | Spitzer | 1.5″ W | 0.5″ (its pixels are 1.2″) |
+  | MIRI | 0.7″ W | 0.01″ (4 stars) |
+  | Hubble | 0.15″ | unchanged |
+
+  Matt Harbison's 29° mosaic is 1–6″ off and varies across the frame, a few of
+  its own pixels; it is left as is.
 - `src/data/proplyds.json`, `src/data/jumbos.json`, `public/cutouts/*.webp` are
   generated by `python tools/build_catalogs.py` from the 2023 tables in
   `_authoring/`. Rerun it after changing those tables.
-- **Catalog offsets.** The positions are the ones the 2023 app plotted, which
-  were nudged to line up with the JWST NIRCam mosaic:
+- **Catalog positions.** The markers use the published positions
+  (`jumbos_data.csv`, `proplyd_data.csv`). The 2023 app plotted copies nudged
+  to match its NIRCam placement, which was itself about 0.85″ off:
   - JuMBOs (`datamod.py`): RA −0.00023988° (0.86″), Dec +0.0000693° (0.25″),
-    from `jumbos_data.csv` → `jumbos_data_2.csv`.
-  - Proplyds: RA −0.000219° (0.79″), Dec +0.0000132° (0.05″), from
-    `proplyd_data.csv` → `proplyds_data_2.csv` (no script survives for this one).
+    giving `jumbos_data_2.csv` and `jumbo_data(42).ts`.
+  - Proplyds: RA −0.000219° (0.79″), Dec +0.0000132° (0.05″), giving
+    `proplyds_data_2.csv` (no script survives for this one).
+
+  With the imagery on Gaia DR3, the published positions land within 0.16″ of
+  their sources in Hubble and NIRCam (median over 48 and 66 proplyds); the
+  nudged ones were 0.9″ off.
 - **JuMBO columns.** The CSV header is a flattened two-row header. By value the
   columns after DEC are: primary mass (M☉), primary A_V, secondary mass, secondary
   A_V, projected separation (au), tertiary mass, tertiary A_V. JuMBO 24 reads as
@@ -99,15 +131,15 @@ social-preview tags (the deploy workflow sets it to the GitHub Pages URL).
   designation (ignoring a dark-proplyd "d" prefix, an E/W component suffix, and an
   extra Dec digit); 23 match, near-misses are left unmatched.
 - `_authoring/baseline-2023/` holds screenshots of the live 2023 site, and
-  `tests/fixtures/` the 2023 Places, catalog positions and intro text, used as
+  `tests/fixtures/` the current Places (regenerated from `orion.wtml`) and the 2023 catalog positions and intro text, used as
   acceptance references.
 
 ## Tests
 
-`tests/smoke.spec.ts`: boot with all eleven layers in footprint order and the
-opening set shown; slider, eye, Solo and All/None/Reset each setting
-engine opacity; every fixture Place selectable (including VISTA, whose apostrophe
-used to throw) and a hidden one shown on selection; the error card on a failed
+`tests/smoke.spec.ts` (on port 4175, or `PW_PORT`): boot with every layer in
+catalog stack order, the opening set shown and the Cupola branding present;
+slider, eye, Solo and All/None/Reset each setting engine opacity; every fixture
+Place selectable and a hidden one shown on selection; the error card on a failed
 catalog load; all 192 markers and their toggles/URL parameter; a JuMBO card with
 its masses; deep links; tour stops as layer scenes; kiosk attract; the stats
 panel; an axe scan; and no overlapping panels at phone, landscape and tablet sizes.
