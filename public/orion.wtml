@@ -92,6 +92,8 @@ In this image, the Nancy Grace Roman Space Telescope sees star formation from th
 
 Not limited to the center of star-forming regions, and looking deeper and redder than Hubble, Roman will let astronomers find more complete samples of young stars, and seeing through the cluster's dust will enable new 3D maps of the cluster, its dense gas and its surroundings.
 
+The half-circle button on this image's thumbnail in the Layers panel switches to an extra-contrast version of the same mosaic, which tones down the bright core and brings out the faint gas around it.
+
 False color from Roman's filters: blue = F062, green = F106, red = F213, luminosity = F146.</Description>
     <ForegroundImageSet>
       <ImageSet BandPass="Visible" BaseDegreesPerTile="2.0022197167034412" BaseTileLevel="0" BottomsUp="False" CenterX="83.8547164596" CenterY="-5.4165859891" DataSetType="Sky" ElevationModel="False" FileType=".png" Generic="False" Name="Great Orion Nebula (Roman)" Projection="Tan" QuadTreeMap="" Rotation="29.888635518427844" Sparse="True" StockSet="False" TileLevels="8" Url="https://data1.wwtassets.org/cosmicds-data/orionnebula/{1}/{3}/{3}_{2}.png" WidthFactor="2">
@@ -101,13 +103,25 @@ False color from Roman's filters: blue = F062, green = F106, red = F213, luminos
       </ImageSet>
     </ForegroundImageSet>
   </Place>
+  <!-- Not a layer of its own: the extra-contrast rendering of Roman - Infrared
+       (same tiles grid and position), swapped in from that layer's thumbnail.
+       See src/variants.ts. -->
+  <Place Angle="0" AngularSize="0" Constellation="ORI" DataSetType="Sky" Dec="-5.412629345135466" Magnitude="0" Name="Roman - Infrared (extra contrast)" Opacity="100" RA="5.590318862801603" Rotation="0" Thumbnail="https://data1.wwtassets.org/cosmicds-data/orionnebulacontrast/thumb.jpg" ZoomLevel="4.2">
+    <ForegroundImageSet>
+      <ImageSet BandPass="Visible" BaseDegreesPerTile="2.0022197167034412" BaseTileLevel="0" BottomsUp="False" CenterX="83.8547164596" CenterY="-5.4165859891" DataSetType="Sky" ElevationModel="False" FileType=".png" Generic="False" Name="Great Orion Nebula (Roman, extra contrast)" Projection="Tan" QuadTreeMap="" Rotation="29.888635518427844" Sparse="True" StockSet="False" TileLevels="8" Url="https://data1.wwtassets.org/cosmicds-data/orionnebulacontrast/{1}/{3}/{3}_{2}.png" WidthFactor="2">
+        <Credits>NASA, STScI, Caltech/IPAC</Credits>
+        <CreditsUrl>https://science.nasa.gov/mission/roman-space-telescope/</CreditsUrl>
+        <ThumbnailUrl>https://data1.wwtassets.org/cosmicds-data/orionnebulacontrast/thumb.jpg</ThumbnailUrl>
+      </ImageSet>
+    </ForegroundImageSet>
+  </Place>
   <Place Angle="0" AngularSize="174.232053577738" DataSetType="Sky" Dec="-0.128822370036991" Magnitude="0" Name="Matt Harbison - HA-LRGB" Opacity="100" RA="5.6218844822333125" Rotation="0" Thumbnail="https://data1.wwtassets.org/packages/2022/04_orion_harbison/7_year_orion/thumb.jpg" ZoomLevel="174.232053577738">
 	<Description>
 		The Orion Constellation Captured by Matt Harbison
 
 Captured over 7 years across the Southern US and Marathon Texas. Over 200 individual panels consisting of 12,816 Individual light frames. </Description>
     <ForegroundImageSet>
-      <ImageSet BandPass="Visible" BaseDegreesPerTile="29.206051740085766" BaseTileLevel="0" BottomsUp="False" CenterX="84.73106743929381" CenterY="0.39947787331717655" DataSetType="Sky" ElevationModel="False" FileType=".png" Generic="False" Name="7 Year Orion by Matt Harbison" Projection="Tan" QuadTreeMap="" Rotation="-69.92000000000006" Sparse="True" StockSet="False" TileLevels="8" Url="https://data1.wwtassets.org/packages/2022/04_orion_harbison/7_year_orion/{1}/{3}/{3}_{2}.png" WidthFactor="2">
+      <ImageSet BandPass="Visible" BaseDegreesPerTile="29.30120671548543" BaseTileLevel="0" BottomsUp="False" CenterX="84.72760722960274" CenterY="0.38806649819644723" DataSetType="Sky" ElevationModel="False" FileType=".png" Generic="False" Name="7 Year Orion by Matt Harbison" Projection="Tan" QuadTreeMap="" Rotation="-69.94319590997367" Sparse="True" StockSet="False" TileLevels="8" Url="https://data1.wwtassets.org/packages/2022/04_orion_harbison/7_year_orion/{1}/{3}/{3}_{2}.png" WidthFactor="2">
         <Credits>Matt Harbison</Credits>
         <CreditsUrl>https://space4everybody.com/home/project-orion/</CreditsUrl>
         <ThumbnailUrl>https://data1.wwtassets.org/packages/2022/04_orion_harbison/7_year_orion/thumb.jpg</ThumbnailUrl>

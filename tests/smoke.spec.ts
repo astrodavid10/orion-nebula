@@ -59,8 +59,11 @@ test("boots with every layer on the sky, stacked widest first, opening set shown
   await expect(page.locator(".description-panel .desc-title")).toHaveText("Roman - Infrared");
   await page.waitForTimeout(7000);
   // The catalog lists the stack top first; the engine draws bottom first.
+  // Roman's extra-contrast rendering draws just above Roman, not as a layer.
   const names = await page.evaluate(() => (window as unknown as { orionApp: OrionApp }).orionApp.engineStackNames());
-  expect(names).toEqual(places.slice().reverse().map((p) => p.place));
+  const expected = places.slice().reverse().map((p) => p.place);
+  expected.splice(expected.indexOf("Roman - Infrared") + 1, 0, "Roman - Infrared (extra contrast)");
+  expect(names).toEqual(expected);
   // The panel lists the top of the stack first.
   await expect(page.locator(".layer-name").first()).toHaveText("JWST - MIRI");
   expect(await shownNames(page)).toEqual(OPENING_SET);
@@ -169,6 +172,44 @@ test("?layers= opens on that blend and is kept in sync with the sliders", async 
   // Back to the opening set: the parameter goes away.
   await page.getByRole("button", { name: "Reset", exact: true }).click();
   await expect.poll(() => new URL(page.url()).searchParams.get("layers")).toBe(null);
+  expect(errors).toEqual([]);
+});
+
+// Engine opacity and enabled state of Roman and its extra-contrast rendering.
+const romanPair = (page: Page) => page.evaluate(() => {
+  const a = (window as unknown as { orionApp: OrionApp }).orionApp;
+  const key = Object.keys(a.layerByKey).find((k) => k.startsWith("Roman - Infrared::")) as string;
+  const base = a.layerByKey[key]; const alt = a.variantLayerByKey[key];
+  const r = (x: number) => Math.round(x * 100) / 100;
+  return { base: r(base.get_opacity()), alt: r(alt.get_opacity()), baseOn: base.get_enabled(), altOn: alt.get_enabled() };
+});
+
+test("Roman's thumbnail toggle swaps in the extra-contrast rendering, kept in the URL", async ({ page }) => {
+  const errors = collectErrors(page);
+  await start(page, "./?debug=1");
+  await page.waitForTimeout(3000);
+  expect(await romanPair(page)).toEqual({ base: 1, alt: 0, baseOn: true, altOn: false });
+  const roman = page.locator(".layer-row", { hasText: "Roman - Infrared" });
+  const toggle = roman.getByRole("button", { name: "Extra contrast: Roman - Infrared" });
+  await expect(toggle).toHaveAttribute("aria-pressed", "false");
+  // Only Roman has one, and it is not a row of its own.
+  await expect(page.locator(".variant-toggle")).toHaveCount(1);
+  await expect(page.locator(".layer-row")).toHaveCount(places.length);
+  await toggle.click();
+  await expect(toggle).toHaveAttribute("aria-pressed", "true");
+  await expect.poll(() => romanPair(page)).toEqual({ base: 0, alt: 1, baseOn: false, altOn: true });
+  await expect.poll(() => new URL(page.url()).searchParams.get("contrast")).toBe("roman-infrared");
+  // Its slider now drives the contrast rendering.
+  await roman.getByRole("slider").fill("50");
+  await expect.poll(() => romanPair(page)).toEqual({ base: 0, alt: 0.5, baseOn: false, altOn: true });
+  await toggle.click();
+  await expect.poll(() => romanPair(page)).toEqual({ base: 0.5, alt: 0, baseOn: true, altOn: false });
+  await expect.poll(() => new URL(page.url()).searchParams.get("contrast")).toBe(null);
+  // And a link opens on it.
+  await page.goto("./?debug=1&contrast=roman-infrared");
+  await waitForApp(page);
+  await expect(page.locator(".variant-toggle")).toHaveAttribute("aria-pressed", "true");
+  await expect.poll(() => romanPair(page)).toEqual({ base: 0, alt: 1, baseOn: false, altOn: true });
   expect(errors).toEqual([]);
 });
 

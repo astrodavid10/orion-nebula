@@ -34,10 +34,12 @@
             :key="item.key"
             :class="['layer-row', { selected: selectedKey === item.key, off: opacityOf(item.key) === 0 }]"
           >
+            <div class="layer-thumb-wrap">
             <!-- Mouse/touch convenience; the name button is the keyboard and
                  screen-reader target (thumbnails are hidden on phones). -->
             <div class="layer-thumb-btn" aria-hidden="true" @click="$emit('select', item.place)">
               <img
+                :key="item.thumb"
                 class="layer-thumb"
                 :src="item.thumb"
                 alt=""
@@ -54,6 +56,21 @@
               >
                 <font-awesome-icon :icon="item.badge.icon" />
               </span>
+            </div>
+            <!-- Alternate rendering of this layer (src/variants.ts), swapped
+                 in place. Sits on the thumbnail; on phones, where thumbnails
+                 are hidden, it stands on its own beside the name. -->
+            <button
+              v-if="item.variant"
+              type="button"
+              :class="['variant-toggle', { on: item.variant.on }]"
+              :aria-pressed="item.variant.on"
+              :aria-label="`${item.variant.label}: ${item.name}`"
+              v-tip="item.variant.label"
+              @click="$emit('variant', item.key)"
+            >
+              <font-awesome-icon icon="circle-half-stroke" />
+            </button>
             </div>
             <div class="layer-main">
               <button
@@ -111,12 +128,19 @@ import { TYPE_META, typeForName, LayerTypeMeta } from "./layerTypes";
 import { croppedTileUrl } from "./thumb-crop";
 import { placeKey } from "./placeKey";
 
+interface LayerVariantState {
+  label: string;
+  on: boolean;
+  place: Place;
+}
+
 interface LayerItem {
   place: Place;
   key: string;
   name: string;
   badge: LayerTypeMeta | null;
   thumb: string;
+  variant: LayerVariantState | null;
 }
 
 // The imageset's level-0 base tile is a sharp full-frame image; its
@@ -139,11 +163,13 @@ export default defineComponent({
     // Percent, 0–100, keyed by placeKey.
     opacities: { type: Object as PropType<Record<string, number>>, required: true },
     selectedKey: { type: String, default: "" },
+    // Alternate renderings by layer key; the thumbnail shows whichever is on.
+    variants: { type: Object as PropType<Record<string, LayerVariantState>>, default: () => ({}) },
     kiosk: { type: Boolean, default: false },
     startOpen: { type: Boolean, default: true },
   },
 
-  emits: ["select", "opacity", "toggle", "solo", "preset"],
+  emits: ["select", "opacity", "toggle", "solo", "preset", "variant"],
 
   data() {
     return { expanded: this.startOpen };
@@ -154,12 +180,15 @@ export default defineComponent({
       return markRaw(this.places.map((place) => {
         const name = place.get_name();
         const t = typeForName(name);
+        const key = placeKey(place);
+        const variant = this.variants[key] ?? null;
         return {
           place,
-          key: placeKey(place),
+          key,
           name,
           badge: t ? TYPE_META[t] : null,
-          thumb: thumbUrlFor(place),
+          thumb: thumbUrlFor(variant?.on ? variant.place : place),
+          variant,
         };
       }));
     },
@@ -378,6 +407,44 @@ export default defineComponent({
   transition: opacity 150ms ease;
 }
 
+.layer-thumb-wrap {
+  position: relative;
+  flex: 0 0 auto;
+  display: flex;
+}
+
+// On the thumbnail's lower-right corner, opposite the type badge.
+.variant-toggle {
+  position: absolute;
+  right: 0.15rem;
+  bottom: 0.15rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.35rem;
+  height: 1.35rem;
+  padding: 0;
+  font-size: 0.75rem;
+  color: #fff;
+  background: rgba(4, 6, 24, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 50%;
+  cursor: pointer;
+
+  &:hover {
+    border-color: var(--accent-color2);
+  }
+  &:focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 1px;
+  }
+  &.on {
+    color: #05070f;
+    background: var(--accent-color2);
+    border-color: var(--accent-color2);
+  }
+}
+
 .type-badge {
   position: absolute;
   top: 0.15rem;
@@ -545,6 +612,13 @@ export default defineComponent({
     .layer-pct,
     .layer-solo {
       display: none;
+    }
+    // No thumbnail to sit on: the toggle stands beside the name.
+    .layer-thumb-wrap {
+      align-items: center;
+    }
+    .variant-toggle {
+      position: static;
     }
     .layer-name {
       font-size: 0.74rem;

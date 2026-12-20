@@ -62,6 +62,7 @@ import {
   faEye,
   faEyeSlash,
   faBullseye,
+  faCircleHalfStroke,
 } from "@fortawesome/free-solid-svg-icons";
 
 // Canonical public URL of the deployed site, set at build time
@@ -86,7 +87,7 @@ if (boolParam("kioskStats")) {
     faRoute, faPanorama, faVectorSquare, faBuildingColumns, faSatellite, faArrowUpRightFromSquare,
     faShareNodes, faTriangleExclamation,
     faNewspaper, faSatelliteDish, faCamera,
-    faEye, faEyeSlash, faBullseye,
+    faEye, faEyeSlash, faBullseye, faCircleHalfStroke,
   );
 
   createApp(OrionViewer, {

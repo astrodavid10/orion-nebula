@@ -125,8 +125,10 @@
           :places="panelPlaces"
           :opacities="opacities"
           :selected-key="selectedKey"
+          :variants="panelVariants"
           :kiosk="kioskMode"
           @select="onPanelSelect"
+          @variant="toggleVariant"
           @opacity="onPanelOpacity"
           @toggle="toggleLayer"
           @solo="soloLayer"
@@ -401,6 +403,7 @@ import { MiniDSBase, BackgroundImageset } from "@cosmicds/vue-toolkit";
 import "./tile-quality";
 import { normalizeName } from "./layerTypes";
 import { placeKey } from "./placeKey";
+import { LayerVariant, variantForBase, isVariantPlace } from "./variants";
 import KioskQrModal from "./KioskQrModal.vue";
 import LayerPanel from "./LayerPanel.vue";
 import LoadingOrion from "./LoadingOrion.vue";
@@ -541,6 +544,8 @@ const MAX_SLEW_MS = 6000;
 const REDUCED_MOTION_FADE_MS = 400;
 // Panel actions (eye, Solo, All/None/Reset, group chips) fade this fast.
 const QUICK_FADE_MS = 350;
+// Swapping a layer to its alternate rendering (src/variants.ts).
+const VARIANT_FADE_MS = 600;
 const IS_COARSE_POINTER = window.matchMedia("(pointer: coarse)").matches;
 
 // Background sky surveys, ordered high-energy → infrared (audit O10: loaded
@@ -603,6 +608,17 @@ export default defineComponent({
       lastShown: markRaw({}) as Record<string, number>,
       opacities: {} as Record<string, number>,
       anim: null as FadeAnim | null,
+
+      // Alternate renderings (src/variants.ts), keyed by the base layer's
+      // placeKey: the variant's Place and engine layer, how far the swap has
+      // gone (0 = base, 1 = variant; mid-swap values while it crossfades) and
+      // which way it is set.
+      variantPlaceByKey: markRaw({}) as Record<string, { place: Place; def: LayerVariant }>,
+      variantLayerByKey: markRaw({}) as Record<string, ImageSetLayer>,
+      variantMix: markRaw({}) as Record<string, number>,
+      variantOn: {} as Record<string, boolean>,
+      variantRaf: 0,
+      urlContrast: new Set((stringParam("contrast") ?? "").split(",").map((x) => x.trim()).filter(Boolean)),
 
       showIntro: true,
       showQrModal: false,
@@ -767,6 +783,22 @@ export default defineComponent({
       const isDefault = this.stack.every((p) => (this.opacities[placeKey(p)] ?? 0) === defaults[placeKey(p)]);
       return isDefault ? "" : value;
     },
+    // Alternate renderings for the panel's thumbnail toggles, by layer key.
+    panelVariants(): Record<string, { label: string; on: boolean; place: Place }> {
+      const out: Record<string, { label: string; on: boolean; place: Place }> = {};
+      if (!this.stackReady) { return out; }
+      for (const [key, v] of Object.entries(this.variantPlaceByKey)) {
+        if (!this.variantLayerByKey[key]) { continue; }
+        out[key] = { label: v.def.label, on: !!this.variantOn[key], place: v.place };
+      }
+      return out;
+    },
+    // ?contrast= value: the slugs of layers showing their alternate rendering.
+    contrastParam(): string {
+      return Object.entries(this.variantOn).filter(([, on]) => on)
+        .map(([key]) => this.variantPlaceByKey[key] ? layerSlug(this.variantPlaceByKey[key].def.base) : "")
+        .filter(Boolean).join(",");
+    },
     // The panel lists the stack top first, like an image editor's layers.
     panelPlaces(): Place[] {
       return this.stack.slice().reverse();
@@ -801,7 +833,7 @@ export default defineComponent({
     },
     homeTypeUrl(): string {
       const base = this.kioskHomeUrl
-        || urlWithoutParams("kiosk", "kioskIdle", "kioskStats", "tileq", "image", "markers", "layers", "debug");
+        || urlWithoutParams("kiosk", "kioskIdle", "kioskStats", "tileq", "image", "markers", "layers", "contrast", "debug");
       try {
         const u = new URL(base);
         return (u.host + u.pathname).replace(/\/$/, "");
@@ -873,10 +905,11 @@ export default defineComponent({
     },
     homeUrl(): string {
       const base = this.kioskHomeUrl
-        || urlWithoutParams("kiosk", "kioskIdle", "kioskStats", "tileq", "image", "markers", "layers", "debug");
+        || urlWithoutParams("kiosk", "kioskIdle", "kioskStats", "tileq", "image", "markers", "layers", "contrast", "debug");
       const params = new URLSearchParams();
       if (this.selectedPlace && !this.attractMode) { params.set("image", this.selectedName); }
       if (this.layersParam && !this.attractMode) { params.set("layers", this.layersParam); }
+      if (this.contrastParam && !this.attractMode) { params.set("contrast", this.contrastParam); }
       params.set("utm_source", "kiosk");
       return base + (base.includes("?") ? "&" : "?") + params.toString();
     },
@@ -910,6 +943,9 @@ export default defineComponent({
       if (!on && this.selectedMarker?.kind === "proplyd") { this.closeMarkerCard(); }
       this.syncUrl();
     },
+    contrastParam(): void {
+      this.syncUrl();
+    },
     // Opacities change every frame during a fade; write the URL once things
     // settle.
     layersParam(): void {
@@ -926,8 +962,17 @@ export default defineComponent({
   methods: {
     placeKey,
 
+    // The layers, in catalog order. Variant Places (src/variants.ts) are kept
+    // aside, keyed by their base layer, rather than listed as layers.
     extractPlaces(folder: Folder): Place[] {
-      return markRaw(this.collectPlaces(folder).map((p) => markRaw(p)));
+      const all = this.collectPlaces(folder).map((p) => markRaw(p));
+      const layers = all.filter((p) => !isVariantPlace(p.get_name()));
+      for (const base of layers) {
+        const def = variantForBase(base.get_name());
+        const place = def ? all.find((p) => normalizeName(p.get_name()) === normalizeName(def.place)) : undefined;
+        if (def && place) { this.variantPlaceByKey[placeKey(base)] = { place, def }; }
+      }
+      return markRaw(layers);
     },
 
     collectPlaces(folder: Folder): Place[] {
@@ -993,6 +1038,7 @@ export default defineComponent({
       const markers = [this.showProplyds ? "proplyds" : "", this.showJumbos ? "jumbos" : ""].filter(Boolean);
       if (markers.length === 2) { params.delete("markers"); } else { params.set("markers", markers.join(",") || "none"); }
       if (this.layersParam) { params.set("layers", this.layersParam); } else { params.delete("layers"); }
+      if (this.contrastParam) { params.set("contrast", this.contrastParam); } else { params.delete("contrast"); }
       const qs = params.toString();
       const url = window.location.pathname + (qs ? `?${qs}` : "") + window.location.hash;
       try { window.history.replaceState(null, "", url); } catch { /* sandboxed iframe */ }
@@ -1251,6 +1297,7 @@ export default defineComponent({
           }));
           this.layerByKey[key] = layer;
           stack.push(place);
+          await this.addVariantLayer(key);
           this.setOpacity(key, initial[key] ?? 0);
         } catch (err) {
           console.warn(`[orion] couldn't add the layer for "${place.get_name()}"`, err);
@@ -1258,6 +1305,56 @@ export default defineComponent({
       }
       this.stack = markRaw(stack);
       this.stackReady = true;
+    },
+
+    // A layer's alternate rendering, added straight after it so it draws just
+    // above. It starts hidden (disabled, so it fetches nothing) unless
+    // ?contrast= names the layer.
+    async addVariantLayer(key: string): Promise<void> {
+      const v = this.variantPlaceByKey[key];
+      if (!v) { return; }
+      const iset = v.place.get_studyImageset() ?? v.place.get_backgroundImageset();
+      try {
+        const layer = markRaw(await this.addImageSetLayer({
+          url: iset?.get_url() ?? "", mode: "preloaded", name: v.place.get_name(), goto: false,
+        }));
+        this.variantLayerByKey[key] = layer;
+        const on = this.urlContrast.has(layerSlug(v.def.base));
+        this.variantMix[key] = on ? 1 : 0;
+        this.variantOn[key] = on;
+        this.setLayerOpacity(layer, 0);
+      } catch (err) {
+        console.warn(`[orion] couldn't add "${v.place.get_name()}"`, err);
+      }
+    },
+
+    // Swap a layer between its base and alternate rendering with a short
+    // crossfade. A hidden layer is shown too, since that is what was asked.
+    toggleVariant(key: string): void {
+      if (!this.variantLayerByKey[key]) { return; }
+      const on = !this.variantOn[key];
+      this.variantOn[key] = on;
+      const name = this.variantPlaceByKey[key]?.def.label ?? "Variant";
+      this.announce(`${name} ${on ? "on" : "off"}`);
+      if ((this.opacities[key] ?? 0) === 0) { this.animateTo({ [key]: this.restoreLevel(key) }); }
+      cancelAnimationFrame(this.variantRaf);
+      const from = this.variantMix[key] ?? 0;
+      const to = on ? 1 : 0;
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reduced) {
+        this.variantMix[key] = to;
+        this.applyLive(key, this.liveOpacity[key] ?? 0);
+        return;
+      }
+      const t0 = performance.now();
+      const tick = (now: number) => {
+        const x = Math.min(1, (now - t0) / VARIANT_FADE_MS);
+        const e = x * x * (3 - 2 * x);
+        this.variantMix[key] = from + (to - from) * e;
+        this.applyLive(key, this.liveOpacity[key] ?? 0);
+        this.variantRaf = x < 1 ? requestAnimationFrame(tick) : 0;
+      };
+      this.variantRaf = requestAnimationFrame(tick);
     },
 
     // Percent per layer for the opening set (DEFAULT_SHOWN at 100, rest 0).
@@ -1297,10 +1394,27 @@ export default defineComponent({
       const layer = this.layerByKey[key];
       if (!layer) { return; }
       this.liveOpacity[key] = frac;
+      const alt = this.variantLayerByKey[key];
+      const mix = alt ? (this.variantMix[key] ?? 0) : 0;
+      if (!alt || mix <= 0) {
+        this.setLayerOpacity(layer, frac);
+        if (alt) { this.setLayerOpacity(alt, 0); }
+        return;
+      }
+      // The variant draws over its base. For the pair to add up to `frac`
+      // (no brightening mid-swap), the base underneath gets
+      // (frac - a) / (1 - a), where a is the variant's opacity. Fully swapped,
+      // the base is off and fetches nothing.
+      const a = frac * mix;
+      this.setLayerOpacity(alt, a);
+      this.setLayerOpacity(layer, mix >= 1 || a >= 1 ? 0 : (frac - a) / (1 - a));
+    },
+
+    // LayerManager._draw gates on `enabled` only: an opacity-0 layer is still
+    // drawn and still fetches its tiles. Disable hidden layers so they cost
+    // nothing; FADE_FLOOR (> 0) re-enables a layer as it starts to fade in.
+    setLayerOpacity(layer: ImageSetLayer, frac: number): void {
       applyImageSetLayerSetting(layer, ["opacity", frac]);
-      // LayerManager._draw gates on `enabled` only: an opacity-0 layer is still
-      // drawn and still fetches its tiles. Disable hidden layers so they cost
-      // nothing; FADE_FLOOR (> 0) re-enables a layer as it starts to fade in.
       const enabled = frac > 0;
       if (layer.get_enabled() !== enabled) { layer.set_enabled(enabled); }
     },
