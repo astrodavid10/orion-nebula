@@ -59,11 +59,12 @@
             </div>
             <!-- Alternate rendering of this layer (src/variants.ts), swapped
                  in place. Sits on the thumbnail; on phones, where thumbnails
-                 are hidden, it stands on its own beside the name. -->
+                 are hidden, the copy at the end of the slider row shows
+                 instead (only one is ever displayed). -->
             <button
               v-if="item.variant"
               type="button"
-              :class="['variant-toggle', { on: item.variant.on }]"
+              :class="['variant-toggle', 'on-thumb', { on: item.variant.on }]"
               :aria-pressed="item.variant.on"
               :aria-label="`${item.variant.label}: ${item.name}`"
               v-tip="item.variant.label"
@@ -103,6 +104,16 @@
                   @input="onRange(item.key, $event)"
                 />
                 <span class="layer-pct" aria-hidden="true">{{ opacityOf(item.key) }}%</span>
+                <button
+                  v-if="item.variant"
+                  type="button"
+                  :class="['variant-toggle', 'in-row', { on: item.variant.on }]"
+                  :aria-pressed="item.variant.on"
+                  :aria-label="`${item.variant.label}: ${item.name}`"
+                  @click="$emit('variant', item.key)"
+                >
+                  <font-awesome-icon icon="circle-half-stroke" />
+                </button>
                 <button
                   type="button"
                   class="layer-icon-btn layer-solo"
@@ -415,9 +426,7 @@ export default defineComponent({
 
 // On the thumbnail's lower-right corner, opposite the type badge.
 .variant-toggle {
-  position: absolute;
-  right: 0.15rem;
-  bottom: 0.15rem;
+  flex: 0 0 auto;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -442,6 +451,14 @@ export default defineComponent({
     color: #05070f;
     background: var(--accent-color2);
     border-color: var(--accent-color2);
+  }
+  &.on-thumb {
+    position: absolute;
+    right: 0.15rem;
+    bottom: 0.15rem;
+  }
+  &.in-row {
+    display: none;
   }
 }
 
@@ -613,12 +630,13 @@ export default defineComponent({
     .layer-solo {
       display: none;
     }
-    // No thumbnail to sit on: the toggle stands beside the name.
+    // No thumbnail to sit on: the toggle moves to the end of the slider row
+    // (where % and Solo sit on desktop), so every row's name lines up.
     .layer-thumb-wrap {
-      align-items: center;
+      display: none;
     }
-    .variant-toggle {
-      position: static;
+    .variant-toggle.in-row {
+      display: flex;
     }
     .layer-name {
       font-size: 0.74rem;
@@ -640,7 +658,8 @@ export default defineComponent({
   .layer-panel {
     width: 11rem;
     max-height: 46vh;
-    max-height: 46dvh;
+    // Set by the viewer from what the bottom panels leave free.
+    max-height: var(--panel-max-h, 46dvh);
   }
   .panel-header {
     padding: 0.45rem 0.55rem;

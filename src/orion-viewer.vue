@@ -56,10 +56,10 @@
         </button>
         <ul id="hamb-menu-list" class="hamb-menu" :class="{ show: isMenuOpen }">
           <li><button type="button" class="hamb-menu-item" @click="openIntro">
-            <font-awesome-icon icon="info-circle" /> Overview
+            <font-awesome-icon icon="info-circle" /> <span class="hamb-menu-label">Overview</span>
           </button></li>
           <li v-if="tourPlaces.length"><button type="button" class="hamb-menu-item" @click="startTour">
-            <font-awesome-icon icon="route" /> Guided tour
+            <font-awesome-icon icon="route" /> <span class="hamb-menu-label">Guided tour</span>
           </button></li>
           <li><button
             type="button"
@@ -68,24 +68,24 @@
             :aria-expanded="showSurveyMenu"
             @click="toggleSurveyMenu"
           >
-            <font-awesome-icon icon="panorama" /> Choose sky survey
+            <font-awesome-icon icon="panorama" /> <span class="hamb-menu-label">Choose sky survey</span>
           </button></li>
           <li><button type="button" class="hamb-menu-item" @click="openLink('https://cupolacreativelabs.io/', 'Cupola Creative Labs')">
             <img alt="" class="hamb-menu-logo" src="./assets/cupola-favicon.svg" width="16" height="16" />
             <span class="hamb-menu-label">Cupola Creative Labs</span>
           </button></li>
           <li><button type="button" class="hamb-menu-item" @click="openLink('https://worldwidetelescope.org/home/', 'WorldWide Telescope')">
-            <img alt="WWT" class="hamb-menu-logo" src="./assets/logo_wwt.png" width="16" height="16" />
+            <img alt="" class="hamb-menu-logo" src="./assets/logo_wwt.png" width="16" height="16" />
             <span class="hamb-menu-label">WorldWide Telescope</span>
           </button></li>
           <li><button type="button" class="hamb-menu-item" @click="openLink('https://arxiv.org/abs/2310.01231', 'JuMBOs publication')">
-            <font-awesome-icon icon="newspaper" /> JuMBOs publication
+            <font-awesome-icon icon="newspaper" /> <span class="hamb-menu-label">JuMBOs publication</span>
           </button></li>
           <li><button type="button" class="hamb-menu-item" @click="openLink('https://arxiv.org/abs/astro-ph/0506650', 'Proplyds publication')">
-            <font-awesome-icon icon="newspaper" /> Proplyds publication
+            <font-awesome-icon icon="newspaper" /> <span class="hamb-menu-label">Proplyds publication</span>
           </button></li>
           <li v-if="kioskMode"><button type="button" class="hamb-menu-item" @click="showHomeQR">
-            <font-awesome-icon icon="globe" /> Get this on your phone
+            <font-awesome-icon icon="globe" /> <span class="hamb-menu-label">Get this on your phone</span>
           </button></li>
         </ul>
 
@@ -120,7 +120,7 @@
       <!-- Layer panel (top-right; in kiosk mode a full-width strip along the
            top). Every image is on the sky at once; each row sets one layer's
            opacity, and selecting a name flies to it. -->
-      <div class="gallery-wrap">
+      <div class="gallery-wrap" :class="{ 'dock-open': (selectedPlace && showDescription) || !!selectedMarker || showSurveyMenu }">
         <layer-panel
           :places="panelPlaces"
           :opacities="opacities"
@@ -156,18 +156,6 @@
               <a href="https://cupolacreativelabs.io/" target="_blank" rel="noopener noreferrer" class="intro-logo-maker">
                 <img alt="Cupola Creative Labs" src="./assets/cupola-horizontal-color-on-dark.svg" class="intro-logo-cupola" />
               </a>
-              <div class="intro-logo-row">
-                <a href="https://www.cosmicds.cfa.harvard.edu/" target="_blank" rel="noopener noreferrer" class="intro-logo-attr">
-                  <img alt="CosmicDS" src="./assets/logo_cosmicds.png" class="intro-logo-cds" />
-                  <span>Interactive developed using the CosmicDS toolkit</span>
-                </a>
-              </div>
-              <div class="intro-logo-row">
-                <a href="https://worldwidetelescope.org/home/" target="_blank" rel="noopener noreferrer" class="intro-logo-attr">
-                  <img alt="WorldWide Telescope" src="./assets/logo_wwt.png" class="intro-logo-wwt" />
-                  <span>Powered by WorldWide Telescope</span>
-                </a>
-              </div>
             </div>
 
             <h1 id="intro-title" class="intro-title">{{ introTitle }}</h1>
@@ -1824,6 +1812,8 @@ export default defineComponent({
 
 /* Proplyd / JuMBO toggles: the marker shape and colour double as the legend. */
 .catalog-toggles {
+  position: relative;
+  z-index: 1;
   flex-basis: 100%;
   display: flex;
   gap: 0.4rem;
@@ -2030,6 +2020,9 @@ export default defineComponent({
   max-height: calc(100vh - 4.5rem);
   max-height: calc(100dvh - 4.5rem);
   overflow-y: auto;
+  // Above the Proplyds/JuMBOs chips, which sit right under the menu button
+  // and come later in the DOM.
+  z-index: 2;
 
   &.show {
     display: block;
@@ -2051,14 +2044,18 @@ export default defineComponent({
   align-items: center;
   gap: 0.5rem;
 
-  /* Leading glyph (font-awesome icon or WWT logo): fixed-width gutter so the
-     labels line up. Scoped to the leading element so it never squishes the
-     label text. */
-  > i,
-  > .hamb-menu-logo {
+  /* Leading glyph (font-awesome <svg> or a logo <img>): a fixed-width column
+     so every icon is centred in the same gutter and the labels line up.
+     Scoped to the leading element so it never squishes the label text (or
+     a trailing check mark). */
+  > svg:first-child {
     flex: 0 0 1.2rem;
+    width: 1.2rem;
     color: var(--accent-color);
-    text-align: center;
+  }
+  > .hamb-menu-logo {
+    flex: 0 0 16px;
+    margin: 0 calc((1.2rem - 16px) / 2);
   }
 
   .hamb-menu-logo {
@@ -2150,10 +2147,8 @@ export default defineComponent({
   cursor: pointer;
 }
 
-/* Splash logos: the Cupola Creative Labs logo, then two attribution rows pairing
-   each logo with its caption ("…CosmicDS toolkit" / "Powered by WWT") — matches
-   the exo-sonification splash, and sidesteps having to size-match a bare sphere
-   against the CosmicDS wordmark. */
+/* Splash logo: just the Cupola Creative Labs logo (CosmicDS and WWT are
+   credited by the corner logos and the splash text). */
 .intro-modal-logos {
   display: flex;
   flex-direction: column;
@@ -2176,36 +2171,6 @@ export default defineComponent({
   max-width: 100%;
 }
 
-.intro-logo-row {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.intro-logo-attr {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  color: #9bb8d8;
-  font-size: 0.78rem;
-  text-decoration: none;
-  transition: color 0.2s;
-
-  &:hover { color: #d0e8ff; }
-}
-
-.intro-logo-cds {
-  height: 22px;
-  width: auto;
-  object-fit: contain;
-}
-
-.intro-logo-wwt {
-  height: 22px;
-  width: auto;
-  object-fit: contain;
-  filter: brightness(1.2);
-}
 
 .intro-title {
   text-align: center;
@@ -2732,11 +2697,18 @@ export default defineComponent({
     padding: 0.25rem 0.5rem;
   }
 
-  /* Keep the gallery on top (z 11) but shrink the info box so it stays clear of
-     it. The layer panel is also height-capped on mobile (see LayerPanel.vue) so
-     it no longer runs down over the bottom panels. */
+  /* Phones (as in the JWST app): the description gets under a third of the
+     screen (its text scrolls; title and buttons stay put) and the layer panel
+     the rest; with the description closed, the panel runs down to just above
+     the bottom. LayerPanel.vue reads --panel-max-h. */
+  .gallery-wrap {
+    --panel-max-h: calc(100dvh - 5.5rem);
+  }
+  .gallery-wrap.dock-open {
+    --panel-max-h: calc(100dvh - max(30dvh, 15rem) - 2.5rem);
+  }
   .description-panel {
-    max-height: none;
+    max-height: max(30dvh, 15rem);
     padding: 0.6rem 0.8rem 0.7rem;
   }
   .desc-title {

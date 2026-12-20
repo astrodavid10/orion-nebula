@@ -193,7 +193,7 @@ test("Roman's thumbnail toggle swaps in the extra-contrast rendering, kept in th
   const toggle = roman.getByRole("button", { name: "Extra contrast: Roman - Infrared" });
   await expect(toggle).toHaveAttribute("aria-pressed", "false");
   // Only Roman has one, and it is not a row of its own.
-  await expect(page.locator(".variant-toggle")).toHaveCount(1);
+  await expect(page.locator(".variant-toggle:visible")).toHaveCount(1);
   await expect(page.locator(".layer-row")).toHaveCount(places.length);
   await toggle.click();
   await expect(toggle).toHaveAttribute("aria-pressed", "true");
@@ -208,9 +208,23 @@ test("Roman's thumbnail toggle swaps in the extra-contrast rendering, kept in th
   // And a link opens on it.
   await page.goto("./?debug=1&contrast=roman-infrared");
   await waitForApp(page);
-  await expect(page.locator(".variant-toggle")).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator(".variant-toggle:visible")).toHaveAttribute("aria-pressed", "true");
   await expect.poll(() => romanPair(page)).toEqual({ base: 0, alt: 1, baseOn: false, altOn: true });
   expect(errors).toEqual([]);
+});
+
+test("on a phone the contrast toggle sits in Roman's slider row and still works", async ({ page }) => {
+  await page.setViewportSize({ width: 448, height: 900 });
+  await start(page, "./?debug=1");
+  const roman = page.locator(".layer-row", { hasText: "Roman - Infrared" });
+  const toggle = roman.getByRole("button", { name: "Extra contrast: Roman - Infrared" });
+  await expect(toggle).toHaveCount(1);
+  await expect(toggle).toHaveClass(/in-row/);
+  // Every row's name starts at the same x.
+  const lefts = await page.locator(".layer-name").evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().left)));
+  expect(new Set(lefts).size).toBe(1);
+  await toggle.click();
+  await expect.poll(() => romanPair(page)).toEqual({ base: 0, alt: 1, baseOn: false, altOn: true });
 });
 
 test("guided tour steps through stops, each a scene of layers", async ({ page }) => {

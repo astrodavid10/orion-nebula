@@ -44,8 +44,8 @@ an `ImageSetLayer` and stays on the sky; nothing is swapped or deleted.
 - **Alternate renderings** (`src/variants.ts`): Roman also comes in an
   extra-contrast version (`cosmicds-data/orionnebulacontrast`, same tile grid
   and position). It is a Place in `orion.wtml` but not a layer of its own: a
-  half-circle button on Roman's thumbnail (beside the name on phones, where
-  thumbnails are hidden) crossfades the row between the two, and the row's
+  half-circle button on Roman's thumbnail (at the end of its slider row on
+  phones, where thumbnails are hidden) crossfades the row between the two, and the row's
   slider drives whichever is showing. The variant draws just above its base;
   while both show, the base gets `(frac − a) / (1 − a)` so the pair never
   brightens mid-swap.
