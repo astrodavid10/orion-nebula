@@ -21,7 +21,10 @@
   <meta property="og:image:height" content="955">
   <meta property="og:image:alt" content="Orion Nebula explorer preview">
   <% if (PUBLIC_URL) { %><meta property="og:url" content="<%= PUBLIC_URL %>"><% } %>
-  <link rel="icon" href="favicon.ico">
+  <!-- ?v=2: the old icon was cached under the plain name -->
+  <link rel="icon" href="favicon.ico?v=2" sizes="32x32">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <title>Orion Nebula Explorer</title>
 </head>
 
