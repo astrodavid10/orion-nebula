@@ -290,3 +290,73 @@ for (const [w, h] of [[375, 667], [844, 390], [768, 1024]]) {
     await ctx.close();
   });
 }
+
+// Registration (README): stars from Gaia DR3 must sit on their published
+// positions in every image that shows them. Read off the rendered view, so it
+// covers the placements in orion.wtml, the warps in registration.json and the
+// engine patches in src/registration.ts together. Before them the sharp images
+// missed these stars by 0.08" to 0.29", and Harbison's by several arcseconds.
+async function starOffset(page: Page, layer: string, ra: number, dec: number, widthArcsec: number): Promise<number> {
+  await page.evaluate(([name, r, d, w]) => {
+    const a = (window as unknown as { orionApp: OrionApp }).orionApp;
+    for (const key of Object.keys(a.layerByKey)) { a.setOpacity(key, key.startsWith(`${name}::`) ? 100 : 0); }
+    const D2R = Math.PI / 180;
+    // zoomDeg is 6 times the height of the view in degrees.
+    a.gotoRADecZoom({ raRad: Number(r) * D2R, decRad: Number(d) * D2R, zoomDeg: Number(w) / 3600 * 6, instant: true });
+  }, [layer, ra, dec, widthArcsec] as [string, number, number, number]);
+  // Wait for the sharp tiles: until the view stops changing.
+  let last = Buffer.alloc(0);
+  let still = 0;
+  for (let i = 0; i < 40 && still < 3; i++) {
+    await page.waitForTimeout(1000);
+    const shot = await page.screenshot();
+    still = shot.equals(last) ? still + 1 : 0;
+    last = shot;
+  }
+  // Brightness centroid within a gaussian window that starts at the centre.
+  return page.evaluate(async ([png, width]) => {
+    const img = new Image();
+    img.src = `data:image/png;base64,${png}`;
+    await img.decode();
+    const canvas = document.createElement("canvas");
+    const half = 80;
+    canvas.width = canvas.height = 2 * half;
+    const ctx = canvas.getContext("2d") as CanvasRenderingContext2D;
+    ctx.drawImage(img, half - img.width / 2, half - img.height / 2);
+    const px = ctx.getImageData(0, 0, 2 * half, 2 * half).data;
+    const light = Array.from({ length: 4 * half * half }, (_, i) => px[4 * i] + px[4 * i + 1] + px[4 * i + 2]);
+    const sky = light.slice().sort((p, q) => p - q)[Math.floor(light.length / 2)];
+    let x = half;
+    let y = half;
+    for (let n = 0; n < 40; n++) {
+      let sum = 0;
+      let sx = 0;
+      let sy = 0;
+      light.forEach((v, i) => {
+        const dx = (i % (2 * half)) + 0.5 - x;
+        const dy = Math.floor(i / (2 * half)) + 0.5 - y;
+        const w = Math.max(0, v - sky) * Math.exp(-(dx * dx + dy * dy) / (2 * 14 * 14));
+        sum += w;
+        sx += w * dx;
+        sy += w * dy;
+      });
+      if (sum <= 0) { return Infinity; }
+      x += 2 * sx / sum;
+      y += 2 * sy / sum;
+    }
+    return Math.hypot(x - half, y - half) * Number(width) / img.height;
+  }, [last.toString("base64"), widthArcsec] as [string, number]);
+}
+
+test("stars land on their Gaia positions in every image", async ({ page }) => {
+  test.setTimeout(600_000);
+  await start(page, "./?debug=1&markers=none&layers=none");
+  await page.waitForTimeout(4000);
+  await page.addStyleTag({ content: "#main-content > *:not(.wwtelescope-component) { display: none !important; }" });
+  for (const [ra, dec] of [[83.76738, -5.37344], [83.821506, -5.446015], [83.803281, -5.344174]]) {
+    for (const layer of ["JWST - NIRCam Short-wavelength", "Hubble - Optical", "Roman - Infrared"]) {
+      expect(await starOffset(page, layer, ra, dec, 16), `${layer} at ${ra}, ${dec}`).toBeLessThan(0.06);
+    }
+  }
+  expect(await starOffset(page, "Matt Harbison - HA-LRGB", 83.859051, -5.804626, 600), "Harbison").toBeLessThan(3);
+});

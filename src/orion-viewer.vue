@@ -389,6 +389,8 @@ import { applyImageSetLayerSetting } from "@wwtelescope/engine-helpers";
 import { MiniDSBase, BackgroundImageset } from "@cosmicds/vue-toolkit";
 // Side effect: sharper tiles (installs the RenderContext/WWTControl patch).
 import "./tile-quality";
+// Side effect: star-for-star registration (engine warp and perspective patches).
+import "./registration";
 import { normalizeName } from "./layerTypes";
 import { placeKey } from "./placeKey";
 import { LayerVariant, variantForBase, isVariantPlace } from "./variants";
