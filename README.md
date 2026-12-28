@@ -140,7 +140,9 @@ Every image is registered star for star to Gaia DR3, in three parts:
    grid of tile corners, and `src/registration.ts` moves each tile's corners by
    it. Hubble's mosaic is stitched from visits up to 0.1" apart; Roman's was
    projected about a point 0.8° from its centre; Harbison's 200 panels wander by up
-   to 5' at the edges.
+   to 5' at the edges. A tile that spans several grid points gets a finer mesh
+   with a vertex on each, so that its edges bend exactly as those of the sharper
+   tiles beside it do. Without that, the sky shows through as thin dark lines.
 3. **Perspective fix** (also `src/registration.ts`): the engine's tile shader
    takes the depth of an image's centre to be 1 instead of cos θ, θ being how far
    the camera looks from that centre, so the picture slides by θ³/2. That is
@@ -195,5 +197,6 @@ Place selectable and a hidden one shown on selection; the error card on a failed
 catalog load; all 192 markers and their toggles/URL parameter; a JuMBO card with
 its masses; deep links; tour stops as layer scenes; kiosk attract; the stats
 panel; an axe scan; no overlapping panels at phone, landscape and tablet sizes;
-and three Gaia stars rendered within 0.06" of their positions in NIRCam, Hubble and
-Roman, and one within 3" in Harbison's mosaic.
+three Gaia stars rendered within 0.06" of their positions in NIRCam, Hubble and
+Roman, and one within 3" in Harbison's mosaic; and no gaps between coarse and
+sharp tiles in Harbison's and Hubble's mosaics with 40% of the tiles held back.

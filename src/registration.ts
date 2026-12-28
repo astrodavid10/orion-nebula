@@ -10,7 +10,9 @@
 // 1. Warp. data/registration.json holds, per imageset, a grid of small
 //    corrections measured from stars (tools/registration/). Every tile corner is
 //    moved by the correction at that spot, so the image bends to fit the sky.
-//    The nodes sit on tile corners, so a tile's own interpolation does the rest.
+//    The engine draws a tile as four flat squares; one that spans several nodes
+//    gets a finer mesh with a vertex on each. Otherwise its edges stay straight
+//    where a sharper tile next to it bends, and the sky shows through the gap.
 //
 // 2. Perspective. The engine draws a study's tiles relative to the study's
 //    centre, but its shader takes the centre's depth to be 1 when it is
@@ -45,6 +47,9 @@ interface Registration {
 
 const REGISTRATION = registrationData as Registration[];
 const DEG_PER_MAS = 1 / 3.6e6;
+// Most mesh cells along a tile's side. Only the two or three widest levels would
+// want more, and a cell is then 4 texels across: too small for a gap to show.
+const MAX_DIVISIONS = 64;
 
 // The parts of the engine used here that its type declarations leave out.
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -101,6 +106,55 @@ if (!w.__registrationInstalled) {
     const down = base / 2 + ds.get_offsetY() - lat;
     const [dRight, dUp] = warpAt(reg, base, right, down);
     return origGeoTo3dTan.call(this, lat + dUp, lng + dRight);
+  };
+
+  const origCreateGeometry = tileProto.createGeometry;
+  tileProto.createGeometry = function (this: any, renderContext: any): boolean {
+    if (this.geometryCreated) { return true; }
+    const done: boolean = origCreateGeometry.call(this, renderContext);
+    const reg = registrationFor(this.dataset);
+    const gl = renderContext.gl;
+    if (!reg || !gl) { return done; }
+    const nodes = Math.max(...reg.grids.map((g) => g.cells)) / 2 ** this.level;
+    const n = Math.min(MAX_DIVISIONS, nodes);
+    // One node spacing or less: the engine's own corners say it all.
+    if (n < 2) { return done; }
+
+    // Same layout as the engine's: x, y, z, u, v from the top left, and one
+    // index buffer per quarter, since a quarter is dropped once its child loads.
+    const { latMin: top, lngMin: left } = this.getLatLngEdges();
+    const step = this.dataset.get_baseTileDegrees() / 2 ** this.level / n;
+    const vertices = new Float32Array((n + 1) * (n + 1) * 5);
+    let at = 0;
+    for (let j = 0; j <= n; j++) {
+      for (let i = 0; i <= n; i++) {
+        const p = this.geoTo3dTan(top - j * step, left + i * step).subtract(this.globalCenter);
+        vertices.set([p.x, p.y, p.z, i / n, j / n], at);
+        at += 5;
+      }
+    }
+    gl.bindBuffer(gl.ARRAY_BUFFER, this._vertexBuffer);
+    gl.bufferData(gl.ARRAY_BUFFER, vertices, gl.STATIC_DRAW);
+
+    const half = n / 2;
+    this.triangleCount = half * half * 2;
+    for (let quarter = 0; quarter < 4; quarter++) {
+      const i0 = quarter % 2 * half;
+      const j0 = Math.floor(quarter / 2) * half;
+      const indices = new Uint16Array(this.triangleCount * 3);
+      at = 0;
+      for (let j = j0; j < j0 + half; j++) {
+        for (let i = i0; i < i0 + half; i++) {
+          const a = j * (n + 1) + i;
+          const b = a + n + 1;
+          indices.set([a, b, a + 1, b, b + 1, a + 1], at);
+          at += 6;
+        }
+      }
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, this._indexBuffers[quarter]);
+      gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, indices, gl.STATIC_DRAW);
+    }
+    return done;
   };
 
   const origUse = engine.TileShader.use;

@@ -291,19 +291,15 @@ for (const [w, h] of [[375, 667], [844, 390], [768, 1024]]) {
   });
 }
 
-// Registration (README): stars from Gaia DR3 must sit on their published
-// positions in every image that shows them. Read off the rendered view, so it
-// covers the placements in orion.wtml, the warps in registration.json and the
-// engine patches in src/registration.ts together. Before them the sharp images
-// missed these stars by 0.08" to 0.29", and Harbison's by several arcseconds.
-async function starOffset(page: Page, layer: string, ra: number, dec: number, widthArcsec: number): Promise<number> {
-  await page.evaluate(([name, r, d, w]) => {
+// One layer alone at a spot, once its tiles have arrived.
+async function settledView(page: Page, layer: string, ra: number, dec: number, heightArcsec: number): Promise<Buffer> {
+  await page.evaluate(([name, r, d, h]) => {
     const a = (window as unknown as { orionApp: OrionApp }).orionApp;
     for (const key of Object.keys(a.layerByKey)) { a.setOpacity(key, key.startsWith(`${name}::`) ? 100 : 0); }
     const D2R = Math.PI / 180;
     // zoomDeg is 6 times the height of the view in degrees.
-    a.gotoRADecZoom({ raRad: Number(r) * D2R, decRad: Number(d) * D2R, zoomDeg: Number(w) / 3600 * 6, instant: true });
-  }, [layer, ra, dec, widthArcsec] as [string, number, number, number]);
+    a.gotoRADecZoom({ raRad: Number(r) * D2R, decRad: Number(d) * D2R, zoomDeg: Number(h) / 3600 * 6, instant: true });
+  }, [layer, ra, dec, heightArcsec] as [string, number, number, number]);
   // Wait for the sharp tiles: until the view stops changing.
   let last = Buffer.alloc(0);
   let still = 0;
@@ -313,8 +309,18 @@ async function starOffset(page: Page, layer: string, ra: number, dec: number, wi
     still = shot.equals(last) ? still + 1 : 0;
     last = shot;
   }
+  return last;
+}
+
+// Registration (README): stars from Gaia DR3 must sit on their published
+// positions in every image that shows them. Read off the rendered view, so it
+// covers the placements in orion.wtml, the warps in registration.json and the
+// engine patches in src/registration.ts together. Before them the sharp images
+// missed these stars by 0.08" to 0.29", and Harbison's by several arcseconds.
+async function starOffset(page: Page, layer: string, ra: number, dec: number, heightArcsec: number): Promise<number> {
+  const shot = await settledView(page, layer, ra, dec, heightArcsec);
   // Brightness centroid within a gaussian window that starts at the centre.
-  return page.evaluate(async ([png, width]) => {
+  return page.evaluate(async ([png, height]) => {
     const img = new Image();
     img.src = `data:image/png;base64,${png}`;
     await img.decode();
@@ -344,8 +350,8 @@ async function starOffset(page: Page, layer: string, ra: number, dec: number, wi
       x += 2 * sx / sum;
       y += 2 * sy / sum;
     }
-    return Math.hypot(x - half, y - half) * Number(width) / img.height;
-  }, [last.toString("base64"), widthArcsec] as [string, number]);
+    return Math.hypot(x - half, y - half) * Number(height) / img.height;
+  }, [shot.toString("base64"), heightArcsec] as [string, number]);
 }
 
 test("stars land on their Gaia positions in every image", async ({ page }) => {
@@ -359,4 +365,69 @@ test("stars land on their Gaia positions in every image", async ({ page }) => {
     }
   }
   expect(await starOffset(page, "Matt Harbison - HA-LRGB", 83.859051, -5.804626, 600), "Harbison").toBeLessThan(3);
+});
+
+// The warp bends a sharp tile's edges, so a coarser tile beside it has to bend
+// the same way or the sky shows through the gap as a thin line. Some of the
+// tiles are held back to put coarse and sharp ones side by side, as they are
+// while loading, and the sky behind is painted green.
+test("no gaps between coarse and sharp tiles", async ({ page }) => {
+  test.setTimeout(300_000);
+  const cors = { "access-control-allow-origin": "*" };
+  const green = Buffer.from(await page.evaluate(() => {
+    const c = document.createElement("canvas");
+    c.width = c.height = 256;
+    const ctx = c.getContext("2d") as CanvasRenderingContext2D;
+    ctx.fillStyle = "#00ff00";
+    ctx.fillRect(0, 0, 256, 256);
+    return c.toDataURL("image/png").split(",")[1];
+  }), "base64");
+  let skies = 0;
+  await page.route(/_dsm2020\//, (route) => {
+    skies++;
+    return route.fulfill({ status: 200, contentType: "image/png", headers: cors, body: green });
+  });
+  let held = 0;
+  await page.route(/(7_year_orion|heic0601a)\/\d+\/\d+\/\d+_\d+\.png/, (route) => {
+    const [, level, y, x] = (route.request().url().match(/(\d+)\/(\d+)\/\d+_(\d+)\.png/) ?? []).map(Number);
+    // A fixed but scattered 40% of them.
+    const roll = ((y * 73856093 ^ x * 19349663 ^ level * 83492791) >>> 0) % 100;
+    if (level < 3 || roll >= 40) { return route.continue(); }
+    held++;
+    return route.fulfill({ status: 404, headers: cors, body: "" });
+  });
+
+  // Narrow enough for every view to stay inside its image.
+  await page.setViewportSize({ width: 720, height: 1280 });
+  await start(page, "./?debug=1&markers=none&layers=none");
+  await page.waitForTimeout(4000);
+  await page.addStyleTag({ content: "#main-content > *:not(.wwtelescope-component) { display: none !important; }" });
+  for (const [layer, ra, dec, height] of [
+    ["Matt Harbison - HA-LRGB", 87, 4, 12],
+    ["Matt Harbison - HA-LRGB", 80, 1, 7],
+    ["Hubble - Optical", 83.8, -5.42, 0.12],
+  ] as [string, number, number, number][]) {
+    const shot = await settledView(page, layer, ra, dec, height * 3600);
+    const gap = await page.evaluate(async (png) => {
+      const img = new Image();
+      img.src = `data:image/png;base64,${png}`;
+      await img.decode();
+      const canvas = document.createElement("canvas");
+      canvas.width = img.width;
+      canvas.height = img.height;
+      const ctx = canvas.getContext("2d") as CanvasRenderingContext2D;
+      ctx.drawImage(img, 0, 0);
+      const px = ctx.getImageData(0, 0, img.width, img.height).data;
+      let n = 0;
+      for (let i = 0; i < px.length; i += 4) {
+        if (px[i + 1] - Math.max(px[i], px[i + 2]) > 18) { n++; }
+      }
+      return n;
+    }, shot.toString("base64"));
+    // A stray pixel can slip through where tiles meet, warp or no warp; a gap
+    // is hundreds.
+    expect(gap, `green pixels in ${layer} at ${ra}, ${dec}`).toBeLessThan(10);
+  }
+  expect(held).toBeGreaterThan(0);
+  expect(skies).toBeGreaterThan(0);
 });
