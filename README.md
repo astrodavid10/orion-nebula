@@ -140,7 +140,8 @@ Every image is registered star for star to Gaia DR3, in three parts:
    grid of tile corners, and `src/registration.ts` moves each tile's corners by
    it. Hubble's mosaic is stitched from visits up to 0.1" apart; Roman's was
    projected about a point 0.8° from its centre; Harbison's 200 panels wander by up
-   to 5' at the edges. A tile that spans several grid points gets a finer mesh
+   to 5' at the edges and jump by 2" to 5" where two of them join, which is why his
+   grid is finer around M42. A tile that spans several grid points gets a finer mesh
    with a vertex on each, so that its edges bend exactly as those of the sharper
    tiles beside it do. Without that, the sky shows through as thin dark lines.
 3. **Perspective fix** (also `src/registration.ts`): the engine's tile shader
@@ -158,7 +159,7 @@ Every image is registered star for star to Gaia DR3, in three parts:
 | Hubble | 0.10" | 0.049" | 0.012" | Gaia, 1,020 |
 | Roman | 0.11" | 0.050" | 0.006" | Gaia, 1,699 |
 | Spitzer | 0.30" | 0.16" | 0.09" | Gaia, 851 |
-| Harbison, near M42 | 1.65" | 10" | 0.4" | Gaia, 675 |
+| Harbison, near M42 | 1.64" | 10" | 0.25" | Gaia, 12,086 |
 
 "Before" leaves out each layer's overall offset, which was a further 0.05" to
 0.27" for the sharp images. In the running app, star separations between NIRCam,
@@ -172,6 +173,9 @@ What is left, and why:
   Herbig-Haro jets and bow shocks much more. These should not line up.
 - **Colours.** MIRI's blue and green are 0.07" apart in the published image, so
   only their mean can match.
+- **Harbison's panel joins.** Across Roman's field 2.6% of his stars are still more
+  than a pixel off (it was 13%), right where two panels meet: the image jumps
+  there and the warp can only bend.
 - **Harbison away from the nebula** is within 2" to 6" over most of the
   constellation (it was off by 30" to 200"), 8" to 16" towards its southern and
   western edges and worse in the last degree, where the panels bend sharply.
@@ -198,5 +202,5 @@ catalog load; all 192 markers and their toggles/URL parameter; a JuMBO card with
 its masses; deep links; tour stops as layer scenes; kiosk attract; the stats
 panel; an axe scan; no overlapping panels at phone, landscape and tablet sizes;
 three Gaia stars rendered within 0.06" of their positions in NIRCam, Hubble and
-Roman, and one within 3" in Harbison's mosaic; and no gaps between coarse and
+Roman, and four within a pixel (1.64") in Harbison's mosaic; and no gaps between coarse and
 sharp tiles in Harbison's and Hubble's mosaics with 40% of the tiles held back.

@@ -22,6 +22,8 @@ import numpy as np
 from astropy.table import Table
 from scipy.ndimage import gaussian_filter, map_coordinates
 from scipy.optimize import curve_fit, least_squares
+from scipy.sparse import csr_matrix, diags, identity
+from scipy.sparse.linalg import spsolve
 from scipy.spatial import cKDTree
 
 import geometry
@@ -92,6 +94,23 @@ class Grid:
         i = np.clip(np.asarray(x) / self.step - self.x0, 0, self.dx.shape[1] - 1)
         j = np.clip(np.asarray(y) / self.step - self.y0, 0, self.dx.shape[0] - 1)
         return map_coordinates(self.dx, [j, i], order=1), map_coordinates(self.dy, [j, i], order=1)
+
+    def fit(self, x, y, dx, dy, hold, scale):
+        """Adjust the values so that interpolating between them, as the app
+        does, meets the stars best. hold: pull towards the present values."""
+        ny, nx = self.dx.shape
+        u, v = x / self.step - self.x0, y / self.step - self.y0
+        k = (u >= 0) & (v >= 0) & (u < nx - 1) & (v < ny - 1)
+        i, j, off = u[k].astype(int), v[k].astype(int), np.c_[dx, dy][k]
+        u, v, m = u[k] - i, v[k] - j, k.sum()
+        a = csr_matrix((np.r_[(1 - u) * (1 - v), u * (1 - v), (1 - u) * v, u * v],
+                        (np.tile(np.arange(m), 4), np.r_[j * nx + i, j * nx + i + 1, (j + 1) * nx + i, (j + 1) * nx + i + 1])),
+                       (m, nx * ny))
+        first, w = np.c_[self.dx.ravel(), self.dy.ravel()], np.ones(m)
+        for _ in range(10):
+            q = spsolve((a.T @ diags(w) @ a + hold * identity(nx * ny)).tocsc(), a.T @ (w[:, None] * off) + hold * first)
+            w = 1 / (1 + (np.hypot(*(a @ q - off).T) / scale) ** 4)
+        self.dx, self.dy = q[:, 0].reshape(ny, nx), q[:, 1].reshape(ny, nx)
 
     def export(self, im, unit):
         k = im.deg_per_px * 3.6e6 / unit
@@ -326,13 +345,26 @@ class Solver:
             r = np.hypot(*(np.c_[dx, dy].T - smooth(sx, sy, dx, dy, np.ones(len(sx)), 600 / s, 12)(sx, sy)))
             k = r < 3 * np.median(r)
             fine = smooth(sx[k], sy[k], dx[k], dy[k], np.ones(k.sum()), 420 / s, 12)
+        # Where two panels join, a whole strip of stars jumps by 2" to 5". So
+        # now all stars, each kept if it agrees with two of its neighbours.
+        d, m = self.stars("har", .3), mag < 17.3
+        for radius in (8, 6, 6):
+            dx, dy = fine(d[:, 0], d[:, 1])
+            i, j = match(d[:, 0] + dx, d[:, 1] + dy, gx[m], gy[m], radius / s)
+            sx, sy, dx, dy = d[i, 0], d[i, 1], gx[m][j] - d[i, 0], gy[m][j] - d[i, 1]
+            near = cKDTree(np.c_[sx, sy]).query(np.c_[sx, sy], k=9)[1][:, 1:]
+            k = (np.hypot(dx[near] - dx[:, None], dy[near] - dy[:, None]) < 1.1 / s).sum(1) >= 2
+            sx, sy, dx, dy = sx[k], sy[k], dx[k], dy[k]
+            fine = smooth(sx, sy, dx, dy, np.ones(len(sx)), 100 / s, 4)
         cx, cy = im.to_px(83.85, -5.4)
         x0, y0, n = int(round((cx - 3072) / 512)) * 2, int(round((cy - 3072) / 512)) * 2, 24
+        fine = Grid(fine, 256, x0 - 1, y0 - 1, n + 3, n + 3)
+        fine.fit(sx, sy, dx, dy, .5, .6 / s)
 
         def blend(px, py):
             """Fades into the wide map at its rim, so the two meet exactly."""
             i, j = px / 256 - x0, py / 256 - y0
-            w = np.clip(np.minimum.reduce([i, n - i, j, n - j]) / 4, 0, 1)
+            w = np.clip(np.minimum.reduce([i, n - i, j, n - j]) / 2, 0, 1)
             w = w * w * (3 - 2 * w)
             return tuple(a * (1 - w) + b * w for a, b in zip(wide(px, py), fine(px, py)))
         self.grid["har"], self.grid["har_m42"] = wide, Grid(blend, 256, x0, y0, n + 1, n + 1)

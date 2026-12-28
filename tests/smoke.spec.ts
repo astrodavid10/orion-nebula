@@ -364,7 +364,12 @@ test("stars land on their Gaia positions in every image", async ({ page }) => {
       expect(await starOffset(page, layer, ra, dec, 16), `${layer} at ${ra}, ${dec}`).toBeLessThan(0.06);
     }
   }
-  expect(await starOffset(page, "Matt Harbison - HA-LRGB", 83.859051, -5.804626, 600), "Harbison").toBeLessThan(3);
+  // Within one of Harbison's pixels, 1.64". The first star is right on a join
+  // between his panels, the hardest place (1.3"). The others are in strips beside
+  // joins, which a smoother warp leaves 3" to 5" off.
+  for (const [ra, dec] of [[83.859051, -5.804626], [83.019822, -5.169212], [84.538771, -5.174914], [84.085705, -5.69434]]) {
+    expect(await starOffset(page, "Matt Harbison - HA-LRGB", ra, dec, 300), `Harbison at ${ra}, ${dec}`).toBeLessThan(1.64);
+  }
 });
 
 // The warp bends a sharp tile's edges, so a coarser tile beside it has to bend
@@ -405,6 +410,8 @@ test("no gaps between coarse and sharp tiles", async ({ page }) => {
   for (const [layer, ra, dec, height] of [
     ["Matt Harbison - HA-LRGB", 87, 4, 12],
     ["Matt Harbison - HA-LRGB", 80, 1, 7],
+    ["Matt Harbison - HA-LRGB", 83.85, -5.4, 4.5],
+    ["Matt Harbison - HA-LRGB", 83.85, -5.4, 1.5],
     ["Hubble - Optical", 83.8, -5.42, 0.12],
   ] as [string, number, number, number][]) {
     const shot = await settledView(page, layer, ra, dec, height * 3600);

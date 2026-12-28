@@ -153,7 +153,7 @@ def _block(job):
 
 def gaia(work):
     from astroquery.gaia import Gaia
-    for name, ra, dec, radius, mag in (("m42", 83.855, -5.41, 2.6, 15), ("deep", 83.855, -5.41, 1.25, 20.5),
+    for name, ra, dec, radius, mag in (("m42", 83.855, -5.41, 2.6, 17.5), ("deep", 83.855, -5.41, 1.25, 20.5),
                                        ("wide", 84.7, .4, 21, 10.8)):
         path = Path(work) / f"gaia_{name}.fits"
         if not path.exists():
